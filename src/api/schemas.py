@@ -29,6 +29,7 @@ class JobSummary(BaseModel):
     has_red_flags: bool = False
     application_url: Optional[str] = None
     source: Optional[str] = None
+    match_reason: Optional[str] = None
 
 
 class SearchResponse(BaseModel):

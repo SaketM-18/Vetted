@@ -108,9 +108,11 @@ def start_telegram_bot():
                     )
                     skills_str = ", ".join(j.skills[:4]) if j.skills else "General"
                     apply_part = f' · <a href="{html.escape(j.application_url)}">Apply</a>' if j.application_url else ""
+                    reason_line = f"• Why: {html.escape(j.match_reason)}\n" if j.match_reason else ""
                     lines.append(
                         f"<b>{idx}. {html.escape(j.title)}</b> at <b>{html.escape(j.company_name)}</b>\n"
                         f"• {html.escape(j.location)} ({html.escape(j.work_mode)}) · {html.escape(stipend)}\n"
+                        f"{reason_line}"
                         f"• Skills: {html.escape(skills_str)}{apply_part}\n"
                         f"• ID: <code>{html.escape(j.id)}</code>\n"
                     )

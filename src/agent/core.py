@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from src.config import settings
 from src.ingest.ats_client import ats_client
 from src.search.hybrid import hybrid_engine
+from src.search.semantic_reranker import semantic_rerank_jobs
 from src.agent.tools import (
     tool_search_jobs,
     tool_get_job_details,
@@ -304,7 +305,7 @@ class ConversationalAgent:
             "location": effective_location,
             "exclude_unpaid": parsed["exclude_unpaid"],
             "intern_only": parsed["intern_only"],
-            "limit": 6
+            "limit": 15
         })
 
         found_jobs = search_res.get("jobs", [])
@@ -333,13 +334,40 @@ class ConversationalAgent:
                         "location": effective_location,
                         "exclude_unpaid": parsed["exclude_unpaid"],
                         "intern_only": parsed["intern_only"],
-                        "limit": 6
+                        "limit": 15
                     })
                     found_jobs = search_res.get("jobs", [])
             except Exception as e:
                 logger.debug(f"Live on-demand ATS refresh skipped: {e}")
+
+        # Stage 2: LLM semantic understanding & reranking (when API key is configured)
+        no_match_msg = None
+        if found_jobs:
+            job_lookup = {j["id"]: j for j in hybrid_engine.jobs}
+            enriched_cands = [job_lookup.get(j["id"], j) for j in found_jobs]
+            rerank_res = semantic_rerank_jobs(
+                user_query=message,
+                candidates=enriched_cands,
+                location_filter=effective_location,
+                max_results=6,
+            )
+            if rerank_res is not None:
+                if rerank_res.matches:
+                    by_id = {j["id"]: j for j in found_jobs}
+                    reranked = []
+                    for m in rerank_res.matches:
+                        if m.job_id in by_id:
+                            item = dict(by_id[m.job_id])
+                            item["match_reason"] = m.fit_reason
+                            reranked.append(item)
+                    found_jobs = reranked
+                else:
+                    found_jobs = []
+                    no_match_msg = rerank_res.no_match_explanation
+
+        found_jobs = found_jobs[:6]
         if not found_jobs:
-            reply = "I couldn't find any listings matching those exact constraints. Try broadening your location or reducing the minimum stipend requirement."
+            reply = no_match_msg or "I couldn't find any listings matching those exact constraints. Try broadening your location or switching to All Locations."
             return ChatResponse(session_id=session_id, reply=reply, suggested_actions=["Search remote backend jobs", "Show all Bangalore roles"])
 
         reply_lines = [f"Found {len(found_jobs)} matching internships using Hybrid RRF ranking:\n"]
@@ -367,7 +395,8 @@ class ConversationalAgent:
                 rrf_score=j["rrf_score"],
                 has_red_flags=j["has_red_flags"],
                 application_url=j.get("application_url"),
-                source=j.get("source")
+                source=j.get("source"),
+                match_reason=j.get("match_reason")
             ))
 
         reply_lines.append("\n*Reply with a listing ID to inspect red flags or evaluate your resume fit against it.*")

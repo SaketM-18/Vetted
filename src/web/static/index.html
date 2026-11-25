@@ -372,6 +372,7 @@
             <span class="text-sm font-semibold text-stone-900">${stipend}</span>
             ${skills ? `<span class="text-stone-300">·</span><div class="flex flex-wrap gap-1.5">${skills}</div>` : ''}
           </div>
+          ${job.match_reason ? `<p class="text-xs text-stone-600 leading-relaxed">${escapeHtml(job.match_reason)}</p>` : ''}
 
           <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-sm font-medium">
             <div class="flex items-center space-x-5">

@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     EMBEDDING_DIM: int = 1536
 
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-3.8-flash"
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
 
     # Telegram Bot
     TELEGRAM_BOT_TOKEN: str = ""
