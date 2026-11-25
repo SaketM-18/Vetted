@@ -211,6 +211,7 @@ class HybridSearchEngine:
         location: Optional[str] = None,
         work_mode: Optional[str] = None,
         exclude_unpaid: bool = False,
+        intern_only: bool = False,
         k: int = 60,
         limit: int = 10
     ) -> List[Dict[str, Any]]:
@@ -244,6 +245,10 @@ class HybridSearchEngine:
                 continue
 
             # Hard Constraint Filters
+            if intern_only:
+                title_l = job.get("title", "").lower()
+                if "intern" not in title_l and "apprentice" not in title_l and "trainee" not in title_l:
+                    continue
             if exclude_unpaid and job.get("stipend_type") == "unpaid":
                 continue
             if min_stipend > 0 and job.get("max_stipend", 0) < min_stipend:

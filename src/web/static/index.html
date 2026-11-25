@@ -106,15 +106,15 @@
   </header>
 
   <!-- Main Workspace -->
-  <main id="main-container" class="flex-1 flex flex-col overflow-hidden max-w-2xl w-full mx-auto px-5">
+  <main id="main-container" class="flex-1 flex flex-col overflow-hidden w-full">
 
-    <!-- Scrollable Stream (hidden when empty so hero + input stay vertically centered) -->
-    <div id="chat-stream" class="hidden flex-1 overflow-y-auto py-8 space-y-6">
-      <div id="messages" class="space-y-6"></div>
+    <!-- Full-Width Scrollable Stream (keeps scrollbar at far right edge, not floating in middle) -->
+    <div id="chat-stream" class="hidden flex-1 overflow-y-auto w-full px-5">
+      <div id="messages" class="max-w-2xl mx-auto py-8 space-y-6"></div>
     </div>
 
     <!-- Centered Empty State + Input Wrapper -->
-    <div id="composer-wrapper" class="my-auto py-8 flex flex-col space-y-5">
+    <div id="composer-wrapper" class="my-auto py-8 flex flex-col space-y-5 max-w-2xl w-full mx-auto px-5">
 
       <!-- Unified, Readable Headline & Subtitle -->
       <div id="welcome-state" class="space-y-2.5">
@@ -370,8 +370,7 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-sm font-semibold text-stone-900">${stipend}</span>
-            <span class="text-stone-300">·</span>
-            <div class="flex flex-wrap gap-1.5">${skills}</div>
+            ${skills ? `<span class="text-stone-300">·</span><div class="flex flex-wrap gap-1.5">${skills}</div>` : ''}
           </div>
 
           <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-sm font-medium">

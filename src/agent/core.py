@@ -99,6 +99,7 @@ def parse_search_intent(message: str, session_id: str) -> Dict[str, Any]:
         re.search(r"\b(?:paid|exclude unpaid|no unpaid|without unpaid)\b", text_lower)
         or (min_stipend and min_stipend > 0)
     )
+    intern_only = bool(re.search(r"\b(?:intern|internship|internships)\b", text_lower))
 
     # Strip numbers, symbols, and filler words to isolate core role/tech terms
     raw_tokens = re.findall(r"[a-z0-9\.\+#]+", text_lower)
@@ -118,12 +119,14 @@ def parse_search_intent(message: str, session_id: str) -> Dict[str, Any]:
         final_work_mode = work_mode if work_mode is not None else prev.get("work_mode")
         final_min_stipend = min_stipend if min_stipend is not None else prev.get("min_stipend", 0)
         final_exclude_unpaid = exclude_unpaid or prev.get("exclude_unpaid", False)
+        final_intern_only = intern_only or prev.get("intern_only", False)
     else:
         final_query = cleaned_query or message
         final_location = location
         final_work_mode = work_mode
         final_min_stipend = min_stipend or 0
         final_exclude_unpaid = exclude_unpaid
+        final_intern_only = intern_only
 
     state = {
         "query": final_query,
@@ -131,6 +134,7 @@ def parse_search_intent(message: str, session_id: str) -> Dict[str, Any]:
         "work_mode": final_work_mode,
         "min_stipend": final_min_stipend,
         "exclude_unpaid": final_exclude_unpaid,
+        "intern_only": final_intern_only,
     }
     _SESSION_SEARCH_STATE[session_id] = state
     return state
@@ -151,6 +155,7 @@ class ConversationalAgent:
                 location=args.get("location"),
                 work_mode=args.get("work_mode"),
                 exclude_unpaid=args.get("exclude_unpaid", False),
+                intern_only=args.get("intern_only", False),
                 limit=args.get("limit", 5)
             )
         elif name == "get_job_details":
@@ -295,6 +300,7 @@ class ConversationalAgent:
             "work_mode": parsed["work_mode"],
             "location": effective_location,
             "exclude_unpaid": parsed["exclude_unpaid"],
+            "intern_only": parsed["intern_only"],
             "limit": 6
         })
 

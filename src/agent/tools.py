@@ -10,6 +10,7 @@ def tool_search_jobs(
     location: Optional[str] = None,
     work_mode: Optional[str] = None,
     exclude_unpaid: bool = False,
+    intern_only: bool = False,
     limit: int = 5
 ) -> Dict[str, Any]:
     """Search for relevant CS internships using hybrid retrieval with RRF ranking."""
@@ -19,6 +20,7 @@ def tool_search_jobs(
         location=location,
         work_mode=work_mode,
         exclude_unpaid=exclude_unpaid,
+        intern_only=intern_only,
         limit=limit
     )
 

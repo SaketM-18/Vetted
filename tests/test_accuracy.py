@@ -78,3 +78,12 @@ def test_india_remote_location_filter_excludes_europe():
         assert "berlin" not in loc
         assert "munich" not in loc
         assert "germany" not in loc
+
+
+def test_internship_query_excludes_senior_roles():
+    sid = "intern-filter-test"
+    clear_session(sid)
+    _SESSION_SEARCH_STATE.pop(sid, None)
+    resp = career_agent.chat(session_id=sid, message="business management internship in bangalore")
+    for j in resp.referenced_jobs:
+        assert "intern" in j.title.lower() or "apprentice" in j.title.lower() or "trainee" in j.title.lower()
