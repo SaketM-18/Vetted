@@ -247,7 +247,7 @@ class HybridSearchEngine:
             # Hard Constraint Filters
             if intern_only:
                 title_l = job.get("title", "").lower()
-                if "intern" not in title_l and "apprentice" not in title_l and "trainee" not in title_l:
+                if not re.search(r"\b(?:intern|internship|internships|apprentice|trainee)\b", title_l):
                     continue
             if exclude_unpaid and job.get("stipend_type") == "unpaid":
                 continue

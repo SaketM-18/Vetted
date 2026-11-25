@@ -86,4 +86,6 @@ def test_internship_query_excludes_senior_roles():
     _SESSION_SEARCH_STATE.pop(sid, None)
     resp = career_agent.chat(session_id=sid, message="business management internship in bangalore")
     for j in resp.referenced_jobs:
+        assert "internal audit" not in j.title.lower()
+        assert "sr " not in j.title.lower()
         assert "intern" in j.title.lower() or "apprentice" in j.title.lower() or "trainee" in j.title.lower()

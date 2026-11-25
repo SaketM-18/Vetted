@@ -2,7 +2,10 @@ import json
 import logging
 import re
 from typing import Dict, Any, List, Optional
+from concurrent.futures import ThreadPoolExecutor
 from src.config import settings
+from src.ingest.ats_client import ats_client
+from src.search.hybrid import hybrid_engine
 from src.agent.tools import (
     tool_search_jobs,
     tool_get_job_details,
@@ -305,6 +308,36 @@ class ConversationalAgent:
         })
 
         found_jobs = search_res.get("jobs", [])
+
+        # Live on-demand API check if local/Postgres index has sparse results
+        if len(found_jobs) < 2:
+            try:
+                live_batch = []
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    futs = [
+                        pool.submit(ats_client.fetch_greenhouse_jobs, "groww"),
+                        pool.submit(ats_client.fetch_greenhouse_jobs, "postman"),
+                        pool.submit(ats_client.fetch_remotive_jobs, 50),
+                        pool.submit(ats_client.fetch_arbeitnow_jobs, 1),
+                    ]
+                    for f in futs:
+                        try:
+                            live_batch.extend(f.result(timeout=4))
+                        except Exception:
+                            pass
+                if live_batch and hybrid_engine.add_jobs(live_batch) > 0:
+                    search_res = self._execute_tool("search_jobs", {
+                        "query": parsed["query"],
+                        "min_stipend": parsed["min_stipend"],
+                        "work_mode": parsed["work_mode"],
+                        "location": effective_location,
+                        "exclude_unpaid": parsed["exclude_unpaid"],
+                        "intern_only": parsed["intern_only"],
+                        "limit": 6
+                    })
+                    found_jobs = search_res.get("jobs", [])
+            except Exception as e:
+                logger.debug(f"Live on-demand ATS refresh skipped: {e}")
         if not found_jobs:
             reply = "I couldn't find any listings matching those exact constraints. Try broadening your location or reducing the minimum stipend requirement."
             return ChatResponse(session_id=session_id, reply=reply, suggested_actions=["Search remote backend jobs", "Show all Bangalore roles"])
