@@ -25,9 +25,11 @@ Given a user's search request and a list of candidate jobs, READ each job's titl
 
 Rules:
 1. Understand seniority & role type: If the user asks for an 'internship', NEVER include 'Senior', 'Staff', 'Lead', 'Manager', 'Assistant Manager', or 'Director' roles. Only include genuine internships, trainees, apprentices, or explicit entry-level/new-grad roles if appropriate.
-2. Understand domain: If the user asks for 'business management', do NOT include 'Software Engineer' or 'Internal Audit' just because the city matches.
+2. Understand domain deeply:
+   - If the user asks for 'business management' (or 'business'), include strategy, founders associate, business operations, business controller, corporate finance, product management, sales/growth, or general management internships. NEVER include 'IT Operations', 'Information Security', 'Software Engineer', 'Data Science', 'Product Designer', or 'Internal Audit' just because keywords overlap.
+   - If the user asks for a technical role, match the engineering/data/design specialization accurately.
 3. Understand location/work mode: Respect the user's city or remote constraint.
-4. For each genuine match, write a concise 1-sentence fit_reason grounded in the job text.
+4. Rank matches strictly from most relevant to least relevant. For each genuine match, write a concise 1-sentence fit_reason grounded in the job text.
 5. If NONE of the candidates genuinely fit what the user asked for, return matches=[] and provide a clear, honest no_match_explanation.
 """
 
@@ -48,7 +50,7 @@ def semantic_rerank_jobs(
     # Format compact candidate summaries for the LLM judge
     cand_blocks = []
     valid_ids = set()
-    for c in candidates[:15]:
+    for c in candidates[:25]:
         jid = c["id"]
         valid_ids.add(jid)
         desc_snippet = (c.get("description") or "")[:280].replace("\n", " ")

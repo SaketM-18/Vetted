@@ -305,7 +305,7 @@ class ConversationalAgent:
             "location": effective_location,
             "exclude_unpaid": parsed["exclude_unpaid"],
             "intern_only": parsed["intern_only"],
-            "limit": 15
+            "limit": 25
         })
 
         found_jobs = search_res.get("jobs", [])

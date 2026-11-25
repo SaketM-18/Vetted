@@ -46,22 +46,28 @@ def generate_structured(
             logger.warning(f"OpenAI structured call failed: {e}")
 
     if _is_real_key(settings.GEMINI_API_KEY):
-        try:
-            from google import genai
-            from google.genai import types
-            client = genai.Client(api_key=settings.GEMINI_API_KEY.strip())
-            resp = client.models.generate_content(
-                model=settings.GEMINI_MODEL,
-                contents=f"{system_prompt}\n\n{user_prompt}",
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=response_model,
-                    temperature=0.0,
-                ),
-            )
-            if resp.text:
-                return response_model.model_validate_json(resp.text)
-        except Exception as e:
-            logger.warning(f"Gemini structured call failed: {e}")
+        from google import genai
+        from google.genai import types
+        client = genai.Client(api_key=settings.GEMINI_API_KEY.strip())
+        candidates = []
+        for m in [settings.GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-3.5-flash"]:
+            if m and m not in candidates:
+                candidates.append(m)
+
+        for model_name in candidates:
+            try:
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=f"{system_prompt}\n\n{user_prompt}",
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=response_model,
+                        temperature=0.0,
+                    ),
+                )
+                if resp.text:
+                    return response_model.model_validate_json(resp.text)
+            except Exception as e:
+                logger.warning(f"Gemini structured call failed on {model_name}: {e}")
 
     return None
