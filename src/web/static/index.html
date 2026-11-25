@@ -71,20 +71,19 @@
     .animate-sun-3 { animation: sunDrift3 11s ease-in-out infinite alternate; }
     .animate-fade-up { animation: fadeUp 250ms var(--ease-out) both; }
 
-    /* Button press feedback */
+    /* Button press feedback (0.96 over 150ms, disabled excluded, tap highlight suppressed) */
     .btn-press {
-      transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
-    .btn-press:active {
-      transform: scale(0.97);
+    .btn-press:not(:disabled):active {
+      transform: scale(0.96);
     }
 
-    /* Job card staggered entrance + pointer-gated hover */
+    /* Job card staggered entrance (hidden state lives in keyframe `from` + `both`) + pointer-gated hover */
     .job-card {
-      opacity: 0;
-      transform: translateY(8px);
       animation: fadeUp 250ms var(--ease-out) both;
-      transition: border-color 180ms ease, box-shadow 180ms ease;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
     .job-card:nth-child(2) { animation-delay: 40ms; }
     .job-card:nth-child(3) { animation-delay: 80ms; }
@@ -95,11 +94,11 @@
     @media (hover: hover) and (pointer: fine) {
       .job-card:hover {
         border-color: #D6CFC4;
-        box-shadow: 0 4px 14px rgba(28, 25, 23, 0.06);
+        box-shadow: 0 2px 6px rgba(28, 25, 23, 0.04), 0 8px 20px rgba(28, 25, 23, 0.05);
       }
     }
 
-    /* Modal backdrop & centered panel transitions */
+    /* Modal backdrop & centered panel transitions + scroll containment */
     .modal-backdrop {
       opacity: 0;
       transition: opacity 250ms var(--ease-out);
@@ -111,6 +110,7 @@
       opacity: 0;
       transform: scale(0.96);
       transform-origin: center;
+      overscroll-behavior: contain;
       transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
     }
     .modal-backdrop.is-open .modal-panel {
@@ -205,8 +205,8 @@
         </p>
       </div>
 
-      <!-- Pure, Uncluttered Input Box -->
-      <form onsubmit="handleSubmit(event)" class="bg-white border border-stone-200 focus-within:border-stone-400 rounded-2xl shadow-[0_2px_12px_rgba(28,25,23,0.05)] transition-colors flex items-end p-2.5 pl-4 gap-2">
+      <!-- Pure, Uncluttered Input Box (concentric radius: 12px inner + 10px padding = 22px) -->
+      <form onsubmit="handleSubmit(event)" class="bg-white border border-stone-200 focus-within:border-stone-400 rounded-[22px] shadow-[0_1px_3px_rgba(28,25,23,0.04),0_6px_18px_rgba(28,25,23,0.04)] transition-colors flex items-end p-2.5 pl-4 gap-2">
         <textarea
           id="chat-input"
           rows="1"
@@ -438,7 +438,7 @@
       ).join('');
 
       return `
-        <div class="job-card p-4 rounded-xl bg-white border border-stone-200 shadow-[0_1px_4px_rgba(28,25,23,0.03)] space-y-3">
+        <div class="job-card p-4 rounded-xl bg-white border border-stone-200 shadow-[0_1px_2px_rgba(28,25,23,0.03),0_2px_6px_rgba(28,25,23,0.02)] space-y-3">
           <div class="flex items-start justify-between gap-3">
             <div>
               <div class="text-sm text-stone-500">${escapeHtml(job.company_name)} · ${escapeHtml(job.location)} (${escapeHtml(job.work_mode)})</div>
