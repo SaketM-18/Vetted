@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vetted — Career Agent & Two-Way Trust</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+    }
+    ::selection {
+      background-color: #FDE6D8;
+      color: #1C1917;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #E5E0D8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D6CFC4; }
+
+    @keyframes sunDrift1 {
+      0%   { transform: translate(0px, 0px) scale(1); }
+      50%  { transform: translate(120px, 80px) scale(1.14); }
+      100% { transform: translate(-60px, 130px) scale(0.94); }
+    }
+    @keyframes sunDrift2 {
+      0%   { transform: translate(0px, 0px) scale(1); }
+      50%  { transform: translate(-140px, -70px) scale(1.16); }
+      100% { transform: translate(70px, -110px) scale(0.92); }
+    }
+    @keyframes sunDrift3 {
+      0%   { transform: translate(0px, 0px) scale(1); }
+      50%  { transform: translate(90px, -90px) scale(1.12); }
+      100% { transform: translate(-100px, 50px) scale(1.04); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-sun-1 { animation: sunDrift1 12s ease-in-out infinite alternate; }
+    .animate-sun-2 { animation: sunDrift2 15s ease-in-out infinite alternate; }
+    .animate-sun-3 { animation: sunDrift3 11s ease-in-out infinite alternate; }
+    .animate-fade-up { animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="font-sans flex flex-col h-screen overflow-hidden text-base antialiased relative">
+
+  <!-- Warm Sunlit Ambient Background -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="animate-sun-1 absolute -top-24 -left-16 w-[560px] h-[560px] rounded-full bg-[#F5BA73]/45 blur-[95px]"></div>
+    <div class="animate-sun-2 absolute top-1/4 -right-20 w-[520px] h-[520px] rounded-full bg-[#E88D5A]/35 blur-[100px]"></div>
+    <div class="animate-sun-3 absolute -bottom-28 left-1/4 w-[600px] h-[600px] rounded-full bg-[#F4D39B]/55 blur-[100px]"></div>
+  </div>
+
+  <!-- Clean, Uncluttered Top Bar -->
+  <header class="border-b border-stone-200/70 px-6 py-3.5 flex items-center justify-between flex-shrink-0 bg-[#FAF8F5]/75 backdrop-blur-md">
+    <div class="flex items-center space-x-2.5">
+      <div class="w-7 h-7 rounded-lg bg-[#D96B27] text-white flex items-center justify-center font-serif italic text-lg leading-none">v</div>
+      <span class="font-semibold text-stone-900 tracking-tight text-base">Vetted</span>
+    </div>
+
+    <nav class="flex items-center space-x-5 text-sm font-medium text-stone-600">
+      <button id="new-chat-btn" onclick="resetConversation()" class="hidden hover:text-stone-900 transition-colors">
+        New search
+      </button>
+      <select id="location-select" aria-label="Location filter" class="bg-transparent text-stone-600 hover:text-stone-900 text-sm font-medium focus:outline-none cursor-pointer">
+        <option value="india_remote" selected>India &amp; Remote</option>
+        <option value="Bengaluru">Bengaluru</option>
+        <option value="Gurugram">Gurugram</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Pune">Pune</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="all">All Locations</option>
+      </select>
+      <button onclick="openAuditModal()" class="hover:text-stone-900 transition-colors">
+        Verify forward
+      </button>
+      <button onclick="openResumeModal(null, null)" class="hover:text-stone-900 transition-colors">
+        Check resume
+      </button>
+      <a href="/docs" target="_blank" class="text-stone-400 hover:text-stone-900 transition-colors">
+        API
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="main-container" class="flex-1 flex flex-col overflow-hidden max-w-2xl w-full mx-auto px-5">
+
+    <!-- Scrollable Stream (hidden when empty so hero + input stay vertically centered) -->
+    <div id="chat-stream" class="hidden flex-1 overflow-y-auto py-8 space-y-6">
+      <div id="messages" class="space-y-6"></div>
+    </div>
+
+    <!-- Centered Empty State + Input Wrapper -->
+    <div id="composer-wrapper" class="my-auto py-8 flex flex-col space-y-5">
+
+      <!-- Unified, Readable Headline & Subtitle -->
+      <div id="welcome-state" class="space-y-2.5">
+        <h1 class="font-serif text-4xl sm:text-5xl text-stone-900 tracking-tight leading-[1.08]">
+          Find internships that <span class="italic text-[#D96B27]">actually</span> pay.
+        </h1>
+        <p class="text-base text-stone-600 leading-relaxed">
+          Tell me what you’re looking for, paste a job message to check for red flags, or see how your resume stacks up.
+        </p>
+      </div>
+
+      <!-- Pure, Uncluttered Input Box -->
+      <form onsubmit="handleSubmit(event)" class="bg-white border border-stone-200 focus-within:border-stone-400 rounded-2xl shadow-[0_2px_12px_rgba(28,25,23,0.05)] transition-colors flex items-end p-2.5 pl-4 gap-2">
+        <textarea
+          id="chat-input"
+          rows="1"
+          placeholder="Backend Python in Bengaluru, > 25k/month..."
+          onkeydown="handleKeydown(event)"
+          class="flex-1 bg-transparent py-2 text-base text-stone-900 placeholder-stone-400 focus:outline-none resize-none leading-relaxed"
+        ></textarea>
+
+        <button type="submit" aria-label="Send" class="h-9 w-9 rounded-xl bg-stone-900 hover:bg-[#D96B27] text-white flex items-center justify-center transition-colors flex-shrink-0">
+          <i data-lucide="arrow-up" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <!-- Quiet, Natural Prompt Suggestions -->
+      <div id="example-links" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-stone-500">
+        <button onclick="askAgent('Find remote Python FastAPI internships paying at least 25k')" class="hover:text-stone-900 transition-colors">
+          Remote Python, ₹25k+ →
+        </button>
+        <span class="text-stone-300">·</span>
+        <button onclick="askAgent('Show machine learning internships in Bengaluru')" class="hover:text-stone-900 transition-colors">
+          ML in Bengaluru →
+        </button>
+        <span class="text-stone-300">·</span>
+        <button onclick="openAuditModal()" class="hover:text-stone-900 transition-colors">
+          Paste a WhatsApp forward →
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="py-3 px-6 text-center text-xs text-stone-400 flex-shrink-0">
+    Vetted · Independent Two-Way Trust
+  </footer>
+
+  <!-- Modal 1: WhatsApp / Telegram Forward Auditor -->
+  <div id="audit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/35 backdrop-blur-[2px] p-4">
+    <div class="bg-white border border-stone-200 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-2xl text-stone-900">
+          WhatsApp / Telegram Forward Auditor
+        </h2>
+        <button onclick="closeModal('audit-modal')" class="text-stone-400 hover:text-stone-900 p-1 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-sm text-stone-600 leading-relaxed">
+        Paste any forwarded job message. We check if the company domain exists on DNS and look for hidden deposits or unpaid probation traps.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2 text-sm">
+        <span class="text-stone-500">Samples:</span>
+        <button onclick="fillAuditSample('deposit')" class="px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium transition-colors">Laptop fee scam</button>
+        <button onclick="fillAuditSample('probation')" class="px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium transition-colors">Unpaid probation</button>
+        <button onclick="fillAuditSample('legit')" class="px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium transition-colors">Genuine startup</button>
+      </div>
+
+      <textarea id="audit-input" rows="5" placeholder="Paste the forwarded message here..." class="w-full bg-[#FAF8F5] border border-stone-200 focus:border-stone-500 rounded-xl p-3.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none"></textarea>
+
+      <button onclick="runAudit()" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-[#D96B27] text-white font-medium text-sm transition-colors">
+        Check Message Safety
+      </button>
+
+      <div id="audit-result"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Resume & Callback Check -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/35 backdrop-blur-[2px] p-4">
+    <div class="bg-white border border-stone-200 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-2xl text-stone-900">
+            Check Your Interview Odds
+          </h2>
+          <p id="resume-target-label" class="text-sm text-stone-500 mt-0.5">Comparing your projects against role requirements</p>
+        </div>
+        <button onclick="closeModal('resume-modal')" class="text-stone-400 hover:text-stone-900 p-1 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <label class="text-xs font-medium text-stone-500 block mb-1">Graduation Year</label>
+          <input type="number" id="res-grad-year" value="2025" class="w-full bg-[#FAF8F5] border border-stone-200 rounded-lg px-3 py-2 text-stone-900 focus:outline-none focus:border-stone-500" />
+        </div>
+        <div>
+          <label class="text-xs font-medium text-stone-500 block mb-1">City</label>
+          <input type="text" id="res-city" value="Bengaluru" class="w-full bg-[#FAF8F5] border border-stone-200 rounded-lg px-3 py-2 text-stone-900 focus:outline-none focus:border-stone-500" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-sm">
+        <span class="text-stone-500">Samples:</span>
+        <button onclick="fillResumeSample('strong')" class="px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium transition-colors">Strong backend projects</button>
+        <button onclick="fillResumeSample('unproven')" class="px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium transition-colors">Keywords without proof</button>
+      </div>
+
+      <textarea id="res-text" rows="5" placeholder="Paste your resume Skills & Projects section..." class="w-full bg-[#FAF8F5] border border-stone-200 focus:border-stone-500 rounded-xl p-3.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none"></textarea>
+
+      <button onclick="runResumeCheck()" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-[#D96B27] text-white font-medium text-sm transition-colors">
+        See Callback Odds &amp; Skill Gaps
+      </button>
+
+      <div id="resume-result"></div>
+    </div>
+  </div>
+
+  <script>
+    let sessionId = 'user_' + Math.random().toString(36).substring(2, 9);
+    let selectedJobId = null;
+
+    function enterActiveChatMode() {
+      document.getElementById('welcome-state').classList.add('hidden');
+      document.getElementById('example-links').classList.add('hidden');
+      document.getElementById('chat-stream').classList.remove('hidden');
+      document.getElementById('new-chat-btn').classList.remove('hidden');
+
+      const composer = document.getElementById('composer-wrapper');
+      composer.classList.remove('my-auto', 'py-8');
+      composer.classList.add('pb-5', 'pt-2', 'flex-shrink-0');
+    }
+
+    function resetConversation() {
+      document.getElementById('messages').innerHTML = '';
+      document.getElementById('chat-stream').classList.add('hidden');
+      document.getElementById('welcome-state').classList.remove('hidden');
+      document.getElementById('example-links').classList.remove('hidden');
+      document.getElementById('new-chat-btn').classList.add('hidden');
+
+      const composer = document.getElementById('composer-wrapper');
+      composer.classList.add('my-auto', 'py-8');
+      composer.classList.remove('pb-5', 'pt-2', 'flex-shrink-0');
+
+      sessionId = 'user_' + Math.random().toString(36).substring(2, 9);
+    }
+
+    function askAgent(text) {
+      document.getElementById('chat-input').value = text;
+      handleSubmit(new Event('submit'));
+    }
+
+    function handleKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSubmit(e);
+      }
+    }
+
+    async function handleSubmit(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      enterActiveChatMode();
+
+      const messages = document.getElementById('messages');
+      messages.innerHTML += `
+        <div class="flex justify-end animate-fade-up">
+          <div class="bg-[#EFECE6] text-stone-900 rounded-2xl rounded-br-sm px-4 py-3 max-w-[85%] text-base leading-relaxed">
+            ${escapeHtml(text)}
+          </div>
+        </div>
+      `;
+      input.value = '';
+      scrollToBottom();
+
+      const loadId = 'load_' + Date.now();
+      messages.innerHTML += `
+        <div id="${loadId}" class="flex items-center space-x-2.5 text-sm text-stone-500">
+          <div class="w-7 h-7 rounded-lg bg-[#D96B27]/10 border border-[#D96B27]/20 text-[#D96B27] flex items-center justify-center font-serif italic text-base leading-none">v</div>
+          <span>Searching verified internships...</span>
+        </div>
+      `;
+      scrollToBottom();
+
+      try {
+        const selectedLocation = document.getElementById('location-select')?.value || 'india_remote';
+        const resp = await fetch('/api/v1/agent/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: sessionId, message: text, location: selectedLocation })
+        });
+        const data = await resp.json();
+        document.getElementById(loadId)?.remove();
+
+        let bodyHtml = '';
+
+        if (data.referenced_jobs && data.referenced_jobs.length > 0) {
+          bodyHtml = `
+            <p class="text-base text-stone-700 mb-3">Here are the closest matches:</p>
+            <div class="space-y-3">
+              ${data.referenced_jobs.map(job => renderJobCard(job)).join('')}
+            </div>
+          `;
+        } else {
+          bodyHtml = `<div class="text-base text-stone-800 leading-relaxed space-y-2">${renderMarkdown(data.reply)}</div>`;
+        }
+
+        messages.innerHTML += `
+          <div class="flex items-start space-x-3 animate-fade-up">
+            <div class="w-7 h-7 rounded-lg bg-[#D96B27]/10 border border-[#D96B27]/20 text-[#D96B27] flex items-center justify-center font-serif italic text-base leading-none flex-shrink-0 mt-0.5">v</div>
+            <div class="flex-1 min-w-0">${bodyHtml}</div>
+          </div>
+        `;
+      } catch (err) {
+        document.getElementById(loadId)?.remove();
+        messages.innerHTML += `<div class="text-sm text-red-700">Could not reach server: ${escapeHtml(err.message)}</div>`;
+      }
+
+      scrollToBottom();
+      lucide.createIcons();
+    }
+
+    function renderJobCard(job) {
+      const stipend = job.max_stipend > 0
+        ? `₹${job.min_stipend.toLocaleString()}${job.max_stipend > job.min_stipend ? '–₹' + job.max_stipend.toLocaleString() : ''}/mo`
+        : 'Stipend unspecified';
+
+      const statusBadge = job.has_red_flags
+        ? `<span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Caution</span>`
+        : `<span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Verified</span>`;
+
+      const skills = (job.skills || []).slice(0, 4).map(s =>
+        `<span class="text-xs px-2 py-0.5 rounded bg-stone-100 text-stone-700 font-medium">${escapeHtml(s)}</span>`
+      ).join('');
+
+      return `
+        <div class="p-4 rounded-xl bg-white border border-stone-200 hover:border-stone-300 shadow-[0_1px_4px_rgba(28,25,23,0.03)] transition space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-sm text-stone-500">${escapeHtml(job.company_name)} · ${escapeHtml(job.location)} (${escapeHtml(job.work_mode)})</div>
+              <h3 class="text-base font-semibold text-stone-900 mt-0.5">${escapeHtml(job.title)}</h3>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-semibold text-stone-900">${stipend}</span>
+            <span class="text-stone-300">·</span>
+            <div class="flex flex-wrap gap-1.5">${skills}</div>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-sm font-medium">
+            <div class="flex items-center space-x-5">
+              <button onclick="openResumeModal('${job.id}', '${escapeHtml(job.title)} at ${escapeHtml(job.company_name)}')" class="text-[#D96B27] hover:text-[#BC502A] transition-colors">
+                Check my fit →
+              </button>
+              <button onclick="askAgent('Check red flags for ${job.id}')" class="text-stone-500 hover:text-stone-900 transition-colors">
+                Audit red flags
+              </button>
+            </div>
+            ${job.application_url ? `<a href="${escapeHtml(job.application_url)}" target="_blank" rel="noopener noreferrer" class="text-stone-700 hover:text-stone-900 underline decoration-stone-300 underline-offset-4 transition-colors">Apply ↗</a>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function openAuditModal() {
+      const m = document.getElementById('audit-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function openResumeModal(jobId, label) {
+      selectedJobId = jobId;
+      document.getElementById('resume-target-label').textContent = label
+        ? `Target: ${label}`
+        : 'Comparing your projects against backend internship requirements';
+      const m = document.getElementById('resume-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    const AUDIT_SAMPLES = {
+      deposit: `URGENT HIRING: Python Backend Intern
+Company: Apex Cloud Media
+Stipend: ₹25,000 / month
+Note: Candidate must deposit a refundable security fee of ₹4,999 for laptop & portal access.
+Email: hr@apexcloudmedia.in`,
+      probation: `Hiring Full Stack Intern (React + Node)
+Company: NextGen Skill Tech
+Stipend: ₹30,000/mo (First 3 months unpaid probation before stipend starts).
+Apply: careers@nextgenskills.site`,
+      legit: `Hiring Backend Engineering Intern at Razorpay
+Location: Bengaluru / Remote
+Stipend: ₹50,000 per month
+Stack: Go, Python, PostgreSQL, Docker
+Contact: hiring@razorpay.com`
+    };
+
+    function fillAuditSample(key) {
+      document.getElementById('audit-input').value = AUDIT_SAMPLES[key] || '';
+      runAudit();
+    }
+
+    async function runAudit() {
+      const text = document.getElementById('audit-input').value.trim();
+      if (!text) return;
+
+      const out = document.getElementById('audit-result');
+      out.innerHTML = `<p class="text-sm text-stone-500 py-2">Checking live website, official ATS, GitHub org &amp; traps...</p>`;
+
+      try {
+        const resp = await fetch('/api/v1/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ raw_input: text, session_id: sessionId, live_lookup: true })
+        });
+        const data = await resp.json();
+
+        const verdictMap = {
+          high_risk_trap: { label: 'High-Risk Trap Detected', cls: 'bg-red-50 text-red-800 border-red-200' },
+          caution_advised: { label: 'Caution Advised', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+          insufficient_evidence: { label: "Couldn't Verify", cls: 'bg-stone-100 text-stone-700 border-stone-300' },
+          verified_legitimate: { label: 'Verified Legitimate', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
+        };
+        const v = verdictMap[data.verdict] || verdictMap.caution_advised;
+
+        const traps = (data.red_flags || []).map(t => `
+          <div class="p-3 rounded-lg bg-white border border-stone-200 text-sm space-y-1">
+            <div class="font-semibold text-amber-800 capitalize">${escapeHtml(t.category.replace(/_/g, ' '))}</div>
+            <div class="text-xs text-stone-700 bg-stone-50 p-2 rounded italic">"${escapeHtml(t.quote)}"</div>
+            <div class="text-stone-600">${escapeHtml(t.explanation)}</div>
+          </div>
+        `).join('');
+
+        const citations = (data.citations || []).slice(0, 3).map(c => `
+          <div class="text-xs text-stone-600 flex items-start space-x-1.5">
+            <span class="font-medium text-stone-800 capitalize">${escapeHtml(c.source_type.replace(/_/g, ' '))}:</span>
+            <span class="truncate">${c.source_url ? `<a href="${escapeHtml(c.source_url)}" target="_blank" class="underline hover:text-stone-900">${escapeHtml(c.source_url)}</a>` : escapeHtml(c.quote)}</span>
+          </div>
+        `).join('');
+
+        const unverified = (data.unverified_claims || []).map(u => `
+          <div class="text-xs text-stone-500">· ${escapeHtml(u)}</div>
+        `).join('');
+
+        out.innerHTML = `
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-3 text-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="px-3 py-0.5 rounded-full font-medium border ${v.cls}">${v.label}</span>
+              <span class="text-xs text-stone-500">${escapeHtml(data.company_name)}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs pt-1">
+              <div class="p-2 rounded-lg bg-white border border-stone-200">
+                <div class="text-stone-400">Official ATS</div>
+                <div class="font-medium text-stone-800 capitalize">${escapeHtml(data.ats_status.replace(/_/g, ' '))}</div>
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-stone-200">
+                <div class="text-stone-400">GitHub Org</div>
+                <div class="font-medium text-stone-800 capitalize">${escapeHtml(data.github_status.replace(/_/g, ' '))}</div>
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-stone-200">
+                <div class="text-stone-400">Website</div>
+                <div class="font-medium text-stone-800 capitalize">${escapeHtml(data.website_status.replace(/_/g, ' '))}</div>
+              </div>
+            </div>
+            ${traps}
+            ${citations ? `<div class="space-y-1 pt-1">${citations}</div>` : ''}
+            ${unverified ? `<div class="space-y-0.5 pt-1">${unverified}</div>` : ''}
+            <p class="text-stone-700 leading-relaxed pt-2 border-t border-stone-200">${escapeHtml(data.summary)}</p>
+          </div>
+        `;
+      } catch (err) {
+        out.innerHTML = `<p class="text-sm text-red-700">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    const RESUME_SAMPLES = {
+      strong: `PROJECTS:
+- Backend Microservice: Built REST APIs in Python with FastAPI and PostgreSQL, reducing query latency by 45%.
+- Docker Deployment: Containerized services using Docker Compose.
+SKILLS: Python, FastAPI, PostgreSQL, Docker, Redis`,
+      unproven: `SKILLS: Python, Go, Kubernetes, Kafka, PyTorch, Docker, PostgreSQL
+PROJECTS:
+- Static HTML/CSS portfolio website.`
+    };
+
+    function fillResumeSample(key) {
+      document.getElementById('res-text').value = RESUME_SAMPLES[key] || '';
+      runResumeCheck();
+    }
+
+    async function runResumeCheck() {
+      const resume = document.getElementById('res-text').value.trim();
+      if (!resume) return;
+
+      const gradYear = parseInt(document.getElementById('res-grad-year').value);
+      const city = document.getElementById('res-city').value.trim();
+      const out = document.getElementById('resume-result');
+      out.innerHTML = `<p class="text-sm text-stone-500 py-2">Analyzing project evidence...</p>`;
+
+      try {
+        let jobId = selectedJobId;
+        if (!jobId) {
+          const sResp = await fetch('/api/v1/search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: 'Backend FastAPI Python', limit: 1 })
+          });
+          const sData = await sResp.json();
+          jobId = sData.results[0]?.id;
+        }
+
+        const resp = await fetch('/api/v1/applicant/predict-callback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            job_id: jobId,
+            resume_text: resume,
+            candidate_grad_year: gradYear,
+            candidate_location: city
+          })
+        });
+        const data = await resp.json();
+
+        const pct = Math.round(data.callback_probability * 100);
+        const pctColor = pct >= 70 ? 'text-emerald-700' : (pct >= 40 ? 'text-amber-700' : 'text-red-700');
+
+        const blockers = (data.hard_blockers || []).map(b =>
+          `<div class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm">${escapeHtml(b.issue)}</div>`
+        ).join('');
+
+        out.innerHTML = `
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-3 text-sm">
+            <div class="flex items-center justify-between pb-2 border-b border-stone-200">
+              <span class="font-medium text-stone-900">${escapeHtml(data.target_job_title)}</span>
+              <span class="text-base font-semibold ${pctColor}">${pct}% Callback Odds</span>
+            </div>
+            ${blockers}
+            <div class="space-y-1 text-stone-700">
+              <div><span class="text-emerald-800 font-medium">Verified in projects:</span> ${data.verified_skills.join(', ') || 'None'}</div>
+              <div><span class="text-amber-800 font-medium">Missing project proof:</span> ${data.unsubstantiated_skills.join(', ') || 'None'}</div>
+            </div>
+            <div class="pt-2 border-t border-stone-200 space-y-1 text-stone-700">
+              <div class="font-medium text-stone-900">Next steps:</div>
+              ${data.actionable_roadmap.map(step => `<div>• ${escapeHtml(step)}</div>`).join('')}
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        out.innerHTML = `<p class="text-sm text-red-700">Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function scrollToBottom() {
+      const s = document.getElementById('chat-stream');
+      s.scrollTop = s.scrollHeight;
+    }
+
+    function renderMarkdown(md) {
+      if (!md) return '';
+      return md
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-mono text-xs text-stone-900">$1</code>')
+        .replace(/\n\n/g, '<br><br>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+</body>
+</html>

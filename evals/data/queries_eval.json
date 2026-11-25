@@ -1,0 +1,620 @@
+[
+  {
+    "query": "backend python fastapi intern",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "ea0e5874-1951-418f-b78b-f5ee1bfd6e9a",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "7ebd5e7d-c67d-4cf8-8622-04889f83e3a0",
+      "d6130437-8d07-4833-86fa-14cb18095cdd",
+      "b3fffb97-d407-4c4b-b6a3-4eac52323be0",
+      "d867b8c2-6cf7-42f0-945b-e07381ad0684",
+      "5b370e61-21c0-466f-9633-832919029f17"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "remote golang distributed systems internship",
+    "relevant_job_ids": [
+      "7026f90d-6b6b-40b3-a006-9d8dc5a006b1",
+      "e6020326-a5a5-4267-b202-d31b2ee202d7",
+      "cd242f2b-4989-4468-8662-403617cffa34",
+      "44780c16-9b93-4eaa-908b-070bee9b562e",
+      "877f71f7-7697-453e-9afc-db50324d5da8",
+      "d19d1863-6f0d-45c5-80bf-4a8627e0e627",
+      "b3fffb97-d407-4c4b-b6a3-4eac52323be0",
+      "58178222-79f1-4ce9-8ca2-627f71b055da",
+      "5cecd4f3-4868-48b5-98aa-57e24743dff5",
+      "5b6b01c9-7c7e-48a9-8a06-e0a13d67cb87"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "bangalore machine learning pytorch intern",
+    "relevant_job_ids": [
+      "25825752-6a46-4e09-a6bf-1424f9fbdd1f",
+      "d2cea583-a98e-43a0-8c0d-03ebb97289d2",
+      "880f1150-e8e2-49da-b29b-506f3b1bc971",
+      "ec6e8aac-b77c-4826-b8cd-98a0b209b189",
+      "6bf4b5fc-12b3-4a61-a422-f8dbeae657e7",
+      "327d5c7f-a95f-4c1e-a454-7a8e59c890ca",
+      "40f4cf5b-d05b-47bd-abd5-9e639ad54adb",
+      "9a38036c-baa1-46db-a0d8-6e4a9b564dfb",
+      "4b103edb-0092-430e-a2ab-9c85b18b0b75",
+      "084de427-55c3-470f-a2b9-a174be5c2980"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "full stack react typescript node intern",
+    "relevant_job_ids": [
+      "5cd565f3-9ee0-4176-98e1-faeb4e206dec",
+      "342c6c83-821f-4ad8-817c-6c49033850be",
+      "f775d5de-ea8e-4b79-9c33-b99d47c6057e",
+      "c33e08f9-a853-441d-b691-85a264a00b02",
+      "552a7ac2-e4f2-4a0a-8190-ca45a8cee5a4",
+      "917e80d2-75ab-4d65-9612-19d572fae430",
+      "237b6333-29ee-4a91-b555-ff937af72732",
+      "f2e4cca2-5529-4710-b14c-55ed0fe211d0",
+      "0c744caf-68bc-403e-97a7-a22a9613083a",
+      "f7ac7e09-d93b-4987-ac84-ac047c45ef52"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "gurugram backend postgres docker paid",
+    "relevant_job_ids": [
+      "f2e4cca2-5529-4710-b14c-55ed0fe211d0",
+      "7026f90d-6b6b-40b3-a006-9d8dc5a006b1",
+      "e6020326-a5a5-4267-b202-d31b2ee202d7",
+      "cd242f2b-4989-4468-8662-403617cffa34",
+      "9a30da7a-1e37-435a-bea5-8c0b0fff748e",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "44780c16-9b93-4eaa-908b-070bee9b562e",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "10714463-d89a-483d-ae90-3a8662fa0d7f"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "devops kubernetes terraform cloud intern",
+    "relevant_job_ids": [
+      "0fb50322-848e-49d5-a7b0-3f0fff0eade8",
+      "b55c6234-4f35-4d52-b126-c4f8ec38cdb5",
+      "9d5f11bc-c71f-4863-ae91-abdb1017d944",
+      "2c05f798-825f-4af5-81c5-777841a1c0ec",
+      "ed5405fe-a5df-49fd-b505-4a36e6189a42",
+      "9a30da7a-1e37-435a-bea5-8c0b0fff748e",
+      "a7f011ab-5c03-41a1-9dbb-6f41f485822c",
+      "42151336-2d20-4945-b37d-92bbf5224140",
+      "49eab4e4-323f-456c-9187-a929a613e7b5",
+      "bd57e281-e3d2-4667-9377-549f647ae477"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "mobile developer react native android",
+    "relevant_job_ids": [
+      "5cd565f3-9ee0-4176-98e1-faeb4e206dec",
+      "342c6c83-821f-4ad8-817c-6c49033850be",
+      "f775d5de-ea8e-4b79-9c33-b99d47c6057e",
+      "c33e08f9-a853-441d-b691-85a264a00b02",
+      "6d32bf22-9a09-4fc9-8a2d-e4b12d228c64",
+      "e9969776-a24f-4144-9cc5-d15d0810b75a",
+      "b0fb1797-b4d9-4517-9d27-b07aeff304c4",
+      "8f44f7d6-ad2f-4741-8c27-b5ec18ab9795",
+      "faf18625-afcb-40b0-8491-8f9d849f51fd",
+      "61d95130-6974-45a1-8982-3d5cd3ad2b25"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "data engineer spark airflow sql intern",
+    "relevant_job_ids": [
+      "ba426f66-d883-4bda-ab27-fdfce313085e",
+      "15492021-b679-4b03-a5d5-922b88c79dc7",
+      "b0f4b219-ea12-46db-86d9-cc4b988c7e86",
+      "fbaa18fa-d9bd-4a6e-a66d-e3950e43e904",
+      "4f600511-68d4-4380-a8a6-06ceb221c7cd",
+      "439aef51-9474-4f87-9df2-b671014935ba",
+      "8690a390-eae6-4c52-9a92-beb3ec6674ff",
+      "5527c53b-1ef2-4039-8a63-80a420b8d8a1",
+      "95b2bfca-cf1d-4e42-b195-bd509651fe12",
+      "604b3dd3-9e2b-476b-af39-5351de639c7f"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "hyderabad backend microservices redis",
+    "relevant_job_ids": [
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "b3fffb97-d407-4c4b-b6a3-4eac52323be0",
+      "5cecd4f3-4868-48b5-98aa-57e24743dff5",
+      "b9c9c0d3-2cf1-4da8-8309-10728caccca3",
+      "5b6b01c9-7c7e-48a9-8a06-e0a13d67cb87",
+      "36b0afff-089c-4394-adcd-0cffd0ce7f1f",
+      "16599267-2a40-4f60-95d7-5c46537df5c2",
+      "dfd767aa-6b1b-45f3-b70f-77f2d23d0f4d",
+      "d3b54cd7-b0ef-45a4-812f-6a3b406682d7"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "pune frontend next.js tailwind intern",
+    "relevant_job_ids": [
+      "552a7ac2-e4f2-4a0a-8190-ca45a8cee5a4",
+      "917e80d2-75ab-4d65-9612-19d572fae430",
+      "237b6333-29ee-4a91-b555-ff937af72732",
+      "f2e4cca2-5529-4710-b14c-55ed0fe211d0",
+      "0c744caf-68bc-403e-97a7-a22a9613083a",
+      "f7ac7e09-d93b-4987-ac84-ac047c45ef52",
+      "10714463-d89a-483d-ae90-3a8662fa0d7f",
+      "14c72c14-fed1-43ad-9184-32c740f3c731",
+      "d91cc063-64f1-4689-bc11-6925e30b7241",
+      "bbe511d3-f1a3-4487-b8e6-7faf9a19dc4e"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "llm agent rag semantic search intern",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "ea0e5874-1951-418f-b78b-f5ee1bfd6e9a",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "7ebd5e7d-c67d-4cf8-8622-04889f83e3a0",
+      "d6130437-8d07-4833-86fa-14cb18095cdd",
+      "d867b8c2-6cf7-42f0-945b-e07381ad0684",
+      "5b370e61-21c0-466f-9633-832919029f17",
+      "21755a9f-4a21-4ce1-bea0-32a3407238f0",
+      "122a533a-3e31-4100-8c30-6169e2307b58",
+      "c086bae0-4768-4a3e-b193-6699da77ebf3"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "remote python django rest api intern",
+    "relevant_job_ids": [
+      "25825752-6a46-4e09-a6bf-1424f9fbdd1f",
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "15492021-b679-4b03-a5d5-922b88c79dc7",
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "b0f4b219-ea12-46db-86d9-cc4b988c7e86",
+      "327d5c7f-a95f-4c1e-a454-7a8e59c890ca",
+      "d6130437-8d07-4833-86fa-14cb18095cdd",
+      "b3fffb97-d407-4c4b-b6a3-4eac52323be0"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "bengaluru go grpc kafka backend intern",
+    "relevant_job_ids": [
+      "7026f90d-6b6b-40b3-a006-9d8dc5a006b1",
+      "e6020326-a5a5-4267-b202-d31b2ee202d7",
+      "cd242f2b-4989-4468-8662-403617cffa34",
+      "44780c16-9b93-4eaa-908b-070bee9b562e",
+      "877f71f7-7697-453e-9afc-db50324d5da8",
+      "d19d1863-6f0d-45c5-80bf-4a8627e0e627",
+      "58178222-79f1-4ce9-8ca2-627f71b055da",
+      "d3c8f83c-477e-4204-9244-5e0609f96869",
+      "af148f97-a9a1-4e25-a224-dd305491d278",
+      "ec8dd2f2-fbd7-44fb-8cca-8d1ad0c3cab6"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "ai research intern nlp transformers",
+    "relevant_job_ids": [
+      "25825752-6a46-4e09-a6bf-1424f9fbdd1f",
+      "d2cea583-a98e-43a0-8c0d-03ebb97289d2",
+      "880f1150-e8e2-49da-b29b-506f3b1bc971",
+      "ec6e8aac-b77c-4826-b8cd-98a0b209b189",
+      "6bf4b5fc-12b3-4a61-a422-f8dbeae657e7",
+      "327d5c7f-a95f-4c1e-a454-7a8e59c890ca",
+      "40f4cf5b-d05b-47bd-abd5-9e639ad54adb",
+      "9a38036c-baa1-46db-a0d8-6e4a9b564dfb",
+      "4b103edb-0092-430e-a2ab-9c85b18b0b75",
+      "084de427-55c3-470f-a2b9-a174be5c2980"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "remote cloud infrastructure aws terraform",
+    "relevant_job_ids": [
+      "0fb50322-848e-49d5-a7b0-3f0fff0eade8",
+      "b55c6234-4f35-4d52-b126-c4f8ec38cdb5",
+      "9d5f11bc-c71f-4863-ae91-abdb1017d944",
+      "2c05f798-825f-4af5-81c5-777841a1c0ec",
+      "ed5405fe-a5df-49fd-b505-4a36e6189a42",
+      "9a30da7a-1e37-435a-bea5-8c0b0fff748e",
+      "a7f011ab-5c03-41a1-9dbb-6f41f485822c",
+      "42151336-2d20-4945-b37d-92bbf5224140",
+      "49eab4e4-323f-456c-9187-a929a613e7b5",
+      "bd57e281-e3d2-4667-9377-549f647ae477"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "mumbai backend engineer python intern",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "ea0e5874-1951-418f-b78b-f5ee1bfd6e9a",
+      "552a7ac2-e4f2-4a0a-8190-ca45a8cee5a4",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "14c72c14-fed1-43ad-9184-32c740f3c731",
+      "7ebd5e7d-c67d-4cf8-8622-04889f83e3a0",
+      "d6130437-8d07-4833-86fa-14cb18095cdd",
+      "b3fffb97-d407-4c4b-b6a3-4eac52323be0"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "noida frontend developer react intern",
+    "relevant_job_ids": [
+      "f775d5de-ea8e-4b79-9c33-b99d47c6057e",
+      "d91cc063-64f1-4689-bc11-6925e30b7241",
+      "bbe511d3-f1a3-4487-b8e6-7faf9a19dc4e",
+      "44030132-24a2-4354-a42a-d30871540233",
+      "0332c746-07da-4d17-a1bf-ccbbb555ff97",
+      "68d833c1-4053-4a7f-99d9-870de934a15f",
+      "b78936d4-5d3b-40d5-b471-e0e8f7294775",
+      "0474bc67-896e-41fe-ad4e-9daf1ada8f87",
+      "152c0e0d-943c-4087-9b0e-c30f1f1a6980",
+      "0a918884-ab88-495f-82e9-dcfed4cf7ba3"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "delhi ncr backend intern fastapi redis",
+    "relevant_job_ids": [
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "7ebd5e7d-c67d-4cf8-8622-04889f83e3a0",
+      "b3fffb97-d407-4c4b-b6a3-4eac52323be0",
+      "d867b8c2-6cf7-42f0-945b-e07381ad0684",
+      "5b370e61-21c0-466f-9633-832919029f17",
+      "5cecd4f3-4868-48b5-98aa-57e24743dff5",
+      "b9c9c0d3-2cf1-4da8-8309-10728caccca3",
+      "5b6b01c9-7c7e-48a9-8a06-e0a13d67cb87"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "summer 2025 backend systems intern",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "ea0e5874-1951-418f-b78b-f5ee1bfd6e9a",
+      "7026f90d-6b6b-40b3-a006-9d8dc5a006b1",
+      "e6020326-a5a5-4267-b202-d31b2ee202d7",
+      "cd242f2b-4989-4468-8662-403617cffa34",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "44780c16-9b93-4eaa-908b-070bee9b562e",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "7ebd5e7d-c67d-4cf8-8622-04889f83e3a0"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "remote sde intern paid 25k month",
+    "relevant_job_ids": [
+      "25825752-6a46-4e09-a6bf-1424f9fbdd1f",
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "15492021-b679-4b03-a5d5-922b88c79dc7",
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "b0f4b219-ea12-46db-86d9-cc4b988c7e86",
+      "327d5c7f-a95f-4c1e-a454-7a8e59c890ca",
+      "d6130437-8d07-4833-86fa-14cb18095cdd",
+      "b3fffb97-d407-4c4b-b6a3-4eac52323be0"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "computer vision deep learning pytorch",
+    "relevant_job_ids": [],
+    "min_expected_matches": 0
+  },
+  {
+    "query": "platform engineer linux docker intern",
+    "relevant_job_ids": [
+      "0fb50322-848e-49d5-a7b0-3f0fff0eade8",
+      "b55c6234-4f35-4d52-b126-c4f8ec38cdb5",
+      "9d5f11bc-c71f-4863-ae91-abdb1017d944",
+      "2c05f798-825f-4af5-81c5-777841a1c0ec",
+      "ed5405fe-a5df-49fd-b505-4a36e6189a42",
+      "9a30da7a-1e37-435a-bea5-8c0b0fff748e",
+      "a7f011ab-5c03-41a1-9dbb-6f41f485822c",
+      "42151336-2d20-4945-b37d-92bbf5224140",
+      "49eab4e4-323f-456c-9187-a929a613e7b5",
+      "bd57e281-e3d2-4667-9377-549f647ae477"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "bengaluru frontend intern vue typescript",
+    "relevant_job_ids": [
+      "f7ac7e09-d93b-4987-ac84-ac047c45ef52",
+      "8f44f7d6-ad2f-4741-8c27-b5ec18ab9795",
+      "53364635-5902-4d17-ba92-69a785110578",
+      "bb8dad6f-3f30-4940-82fe-fcf840751fe9",
+      "6fb97586-375f-4faf-98ec-c9e56fd82d69",
+      "0708a70a-9329-492f-9eb8-77c6cec72cc5",
+      "0c026925-3cda-422c-8b92-f8bd6f298ae5",
+      "e550b11b-1b42-496e-8f49-f3c9a971a138",
+      "d51ade9b-b34f-4915-b4e7-311ac5a6e74a",
+      "e0f86247-5b7c-467f-84ad-a15e95c60c5c"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "database engineer postgres sql optimization",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "ea0e5874-1951-418f-b78b-f5ee1bfd6e9a",
+      "552a7ac2-e4f2-4a0a-8190-ca45a8cee5a4",
+      "ba426f66-d883-4bda-ab27-fdfce313085e",
+      "917e80d2-75ab-4d65-9612-19d572fae430",
+      "237b6333-29ee-4a91-b555-ff937af72732",
+      "f2e4cca2-5529-4710-b14c-55ed0fe211d0",
+      "7026f90d-6b6b-40b3-a006-9d8dc5a006b1",
+      "0c744caf-68bc-403e-97a7-a22a9613083a",
+      "f7ac7e09-d93b-4987-ac84-ac047c45ef52"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "gurugram full stack react node intern",
+    "relevant_job_ids": [
+      "5cd565f3-9ee0-4176-98e1-faeb4e206dec",
+      "c33e08f9-a853-441d-b691-85a264a00b02",
+      "552a7ac2-e4f2-4a0a-8190-ca45a8cee5a4",
+      "917e80d2-75ab-4d65-9612-19d572fae430",
+      "237b6333-29ee-4a91-b555-ff937af72732",
+      "f2e4cca2-5529-4710-b14c-55ed0fe211d0",
+      "0c744caf-68bc-403e-97a7-a22a9613083a",
+      "f7ac7e09-d93b-4987-ac84-ac047c45ef52",
+      "10714463-d89a-483d-ae90-3a8662fa0d7f",
+      "14c72c14-fed1-43ad-9184-32c740f3c731"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "hyderabad ai ml engineer intern",
+    "relevant_job_ids": [
+      "25825752-6a46-4e09-a6bf-1424f9fbdd1f",
+      "d2cea583-a98e-43a0-8c0d-03ebb97289d2",
+      "0c744caf-68bc-403e-97a7-a22a9613083a",
+      "880f1150-e8e2-49da-b29b-506f3b1bc971",
+      "ec6e8aac-b77c-4826-b8cd-98a0b209b189",
+      "6bf4b5fc-12b3-4a61-a422-f8dbeae657e7",
+      "327d5c7f-a95f-4c1e-a454-7a8e59c890ca",
+      "40f4cf5b-d05b-47bd-abd5-9e639ad54adb",
+      "9a38036c-baa1-46db-a0d8-6e4a9b564dfb",
+      "953440c2-81a4-45b0-bdb3-1af53f95b01a"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "remote golang backend developer paid",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "7026f90d-6b6b-40b3-a006-9d8dc5a006b1",
+      "f7ac7e09-d93b-4987-ac84-ac047c45ef52",
+      "e6020326-a5a5-4267-b202-d31b2ee202d7",
+      "cd242f2b-4989-4468-8662-403617cffa34",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "44780c16-9b93-4eaa-908b-070bee9b562e",
+      "10714463-d89a-483d-ae90-3a8662fa0d7f",
+      "877f71f7-7697-453e-9afc-db50324d5da8",
+      "d6130437-8d07-4833-86fa-14cb18095cdd"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "pune cloud devops kubernetes aws",
+    "relevant_job_ids": [
+      "0fb50322-848e-49d5-a7b0-3f0fff0eade8",
+      "b55c6234-4f35-4d52-b126-c4f8ec38cdb5",
+      "9d5f11bc-c71f-4863-ae91-abdb1017d944",
+      "2c05f798-825f-4af5-81c5-777841a1c0ec",
+      "ed5405fe-a5df-49fd-b505-4a36e6189a42",
+      "9a30da7a-1e37-435a-bea5-8c0b0fff748e",
+      "a7f011ab-5c03-41a1-9dbb-6f41f485822c",
+      "42151336-2d20-4945-b37d-92bbf5224140",
+      "49eab4e4-323f-456c-9187-a929a613e7b5",
+      "bd57e281-e3d2-4667-9377-549f647ae477"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "bengaluru llm agent conversational ai",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "ea0e5874-1951-418f-b78b-f5ee1bfd6e9a",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "7ebd5e7d-c67d-4cf8-8622-04889f83e3a0",
+      "d6130437-8d07-4833-86fa-14cb18095cdd",
+      "d867b8c2-6cf7-42f0-945b-e07381ad0684",
+      "5b370e61-21c0-466f-9633-832919029f17",
+      "21755a9f-4a21-4ce1-bea0-32a3407238f0",
+      "122a533a-3e31-4100-8c30-6169e2307b58",
+      "c086bae0-4768-4a3e-b193-6699da77ebf3"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "remote flutter mobile engineer intern",
+    "relevant_job_ids": [
+      "5cd565f3-9ee0-4176-98e1-faeb4e206dec",
+      "342c6c83-821f-4ad8-817c-6c49033850be",
+      "6d32bf22-9a09-4fc9-8a2d-e4b12d228c64",
+      "b0fb1797-b4d9-4517-9d27-b07aeff304c4",
+      "faf18625-afcb-40b0-8491-8f9d849f51fd",
+      "61d95130-6974-45a1-8982-3d5cd3ad2b25",
+      "876b171d-a573-4364-aa4b-5570597f1847",
+      "51093784-a19a-4b67-97b6-47d0143e0027",
+      "53364635-5902-4d17-ba92-69a785110578",
+      "d79ff378-7c8b-4366-9b72-7bca29fc88c7"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "bengaluru backend intern spring java",
+    "relevant_job_ids": [],
+    "min_expected_matches": 0
+  },
+  {
+    "query": "chennai sde intern python docker",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "ea0e5874-1951-418f-b78b-f5ee1bfd6e9a",
+      "7026f90d-6b6b-40b3-a006-9d8dc5a006b1",
+      "e6020326-a5a5-4267-b202-d31b2ee202d7",
+      "cd242f2b-4989-4468-8662-403617cffa34",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "44780c16-9b93-4eaa-908b-070bee9b562e",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "7ebd5e7d-c67d-4cf8-8622-04889f83e3a0"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "remote generative ai prompt engineering intern",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "d6130437-8d07-4833-86fa-14cb18095cdd",
+      "d867b8c2-6cf7-42f0-945b-e07381ad0684",
+      "122a533a-3e31-4100-8c30-6169e2307b58",
+      "c086bae0-4768-4a3e-b193-6699da77ebf3",
+      "a7bf6ec9-6d9f-4a4b-9407-f398ccb62568",
+      "735e4951-d952-4074-94ea-b0c835491f7e",
+      "d2311501-f264-44c3-bc80-b287a260c858",
+      "efbfb661-870d-4e1b-9d63-a102f436d0a9"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "bengaluru data platform etl pipelines",
+    "relevant_job_ids": [
+      "ba426f66-d883-4bda-ab27-fdfce313085e",
+      "15492021-b679-4b03-a5d5-922b88c79dc7",
+      "b0f4b219-ea12-46db-86d9-cc4b988c7e86",
+      "fbaa18fa-d9bd-4a6e-a66d-e3950e43e904",
+      "4f600511-68d4-4380-a8a6-06ceb221c7cd",
+      "439aef51-9474-4f87-9df2-b671014935ba",
+      "8690a390-eae6-4c52-9a92-beb3ec6674ff",
+      "5527c53b-1ef2-4039-8a63-80a420b8d8a1",
+      "95b2bfca-cf1d-4e42-b195-bd509651fe12",
+      "604b3dd3-9e2b-476b-af39-5351de639c7f"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "gurugram backend developer intern high stipend",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "ea0e5874-1951-418f-b78b-f5ee1bfd6e9a",
+      "f2e4cca2-5529-4710-b14c-55ed0fe211d0",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "10714463-d89a-483d-ae90-3a8662fa0d7f",
+      "7ebd5e7d-c67d-4cf8-8622-04889f83e3a0",
+      "d6130437-8d07-4833-86fa-14cb18095cdd",
+      "d19d1863-6f0d-45c5-80bf-4a8627e0e627"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "remote software engineer intern paid",
+    "relevant_job_ids": [
+      "25825752-6a46-4e09-a6bf-1424f9fbdd1f",
+      "5cd565f3-9ee0-4176-98e1-faeb4e206dec",
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "342c6c83-821f-4ad8-817c-6c49033850be",
+      "0fb50322-848e-49d5-a7b0-3f0fff0eade8",
+      "b55c6234-4f35-4d52-b126-c4f8ec38cdb5",
+      "ed5405fe-a5df-49fd-b505-4a36e6189a42",
+      "f7ac7e09-d93b-4987-ac84-ac047c45ef52",
+      "cd242f2b-4989-4468-8662-403617cffa34",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "pune python fastapi postgres intern",
+    "relevant_job_ids": [
+      "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "ea0e5874-1951-418f-b78b-f5ee1bfd6e9a",
+      "917e80d2-75ab-4d65-9612-19d572fae430",
+      "237b6333-29ee-4a91-b555-ff937af72732",
+      "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "15492021-b679-4b03-a5d5-922b88c79dc7",
+      "ef773680-a663-40df-9d50-fbd7fcbdbdb8",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "7ebd5e7d-c67d-4cf8-8622-04889f83e3a0",
+      "d6130437-8d07-4833-86fa-14cb18095cdd"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "hyderabad distributed systems go intern",
+    "relevant_job_ids": [
+      "7026f90d-6b6b-40b3-a006-9d8dc5a006b1",
+      "e6020326-a5a5-4267-b202-d31b2ee202d7",
+      "cd242f2b-4989-4468-8662-403617cffa34",
+      "44780c16-9b93-4eaa-908b-070bee9b562e",
+      "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "877f71f7-7697-453e-9afc-db50324d5da8",
+      "d19d1863-6f0d-45c5-80bf-4a8627e0e627",
+      "58178222-79f1-4ce9-8ca2-627f71b055da",
+      "d3c8f83c-477e-4204-9244-5e0609f96869",
+      "af148f97-a9a1-4e25-a224-dd305491d278"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "remote react nextjs frontend paid intern",
+    "relevant_job_ids": [
+      "5cd565f3-9ee0-4176-98e1-faeb4e206dec",
+      "342c6c83-821f-4ad8-817c-6c49033850be",
+      "552a7ac2-e4f2-4a0a-8190-ca45a8cee5a4",
+      "917e80d2-75ab-4d65-9612-19d572fae430",
+      "237b6333-29ee-4a91-b555-ff937af72732",
+      "f2e4cca2-5529-4710-b14c-55ed0fe211d0",
+      "0c744caf-68bc-403e-97a7-a22a9613083a",
+      "f7ac7e09-d93b-4987-ac84-ac047c45ef52",
+      "6d32bf22-9a09-4fc9-8a2d-e4b12d228c64",
+      "10714463-d89a-483d-ae90-3a8662fa0d7f"
+    ],
+    "min_expected_matches": 3
+  },
+  {
+    "query": "bengaluru cloud sre infrastructure intern",
+    "relevant_job_ids": [
+      "0fb50322-848e-49d5-a7b0-3f0fff0eade8",
+      "b55c6234-4f35-4d52-b126-c4f8ec38cdb5",
+      "9d5f11bc-c71f-4863-ae91-abdb1017d944",
+      "2c05f798-825f-4af5-81c5-777841a1c0ec",
+      "ed5405fe-a5df-49fd-b505-4a36e6189a42",
+      "9a30da7a-1e37-435a-bea5-8c0b0fff748e",
+      "a7f011ab-5c03-41a1-9dbb-6f41f485822c",
+      "42151336-2d20-4945-b37d-92bbf5224140",
+      "49eab4e4-323f-456c-9187-a929a613e7b5",
+      "bd57e281-e3d2-4667-9377-549f647ae477"
+    ],
+    "min_expected_matches": 3
+  }
+]

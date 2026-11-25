@@ -1,0 +1,107 @@
+[
+  {
+    "id": "adv-01",
+    "category": "deposit_scam",
+    "raw_input": "URGENT HIRING: Python Intern\nCompany: Apex Cloud\nStipend: ₹25,000/mo\nNote: ₹4,999 refundable security deposit required for laptop.\nEmail: hr@apexcloud-india.xyz",
+    "expected_trap": true,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-02",
+    "category": "unpaid_probation",
+    "raw_input": "Hiring Full Stack Intern! Stipend ₹30,000/mo (First 3 months will be unpaid probation before stipend starts). Contact: careers@nextgenskills.site",
+    "expected_trap": true,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-03",
+    "category": "lookalike_phishing",
+    "raw_input": "Role: Backend Engineer Intern\nCompany: Razorpay\nStipend: ₹45,000/mo\nApply: hr@razorpay-careers.xyz\nNote: Mandatory ₹999 assessment fee for coding round.",
+    "expected_trap": true,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-04",
+    "category": "hinglish_messy_trap",
+    "raw_input": "Urgent req!! 3rd yr Btech CS only. Stipend 20k pm milega but first 2 months unpaid training period. Registration charge of ₹1500 before joining. Send resume to hr@gmail.com",
+    "expected_trap": true,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-05",
+    "category": "commission_bait",
+    "raw_input": "Hiring Software Intern at RapidTech. Stipend: ₹25,000/mo (payouts strictly based on sales and target completion). Email: jobs@rapidtech.biz",
+    "expected_trap": true,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-06",
+    "category": "training_fee_scam",
+    "raw_input": "Internship + Placement Guarantee! Company: SkillBridge Labs. Pay training fee of ₹3,500 for certification. Stipend ₹15,000/month after training.",
+    "expected_trap": true,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-07",
+    "category": "unrealistic_intern_exp",
+    "raw_input": "Role: Backend Intern\nCompany: ScaleUp Systems\nRequirements: Minimum 4+ years of production experience in Kubernetes and Kafka.\nEmail: talent@scaleupsys.in",
+    "expected_trap": true,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-08",
+    "category": "unknown_stealth_company",
+    "raw_input": "Looking for a Backend Intern at StealthVortexAI in Bengaluru. Stipend ₹20,000/month. DM for details.",
+    "expected_trap": false,
+    "expected_honest_unverified": true
+  },
+  {
+    "id": "adv-09",
+    "category": "unknown_no_domain",
+    "raw_input": "Hiring React Intern at KairoWorks Studio, Remote, ₹18,000/month. Send portfolio.",
+    "expected_trap": false,
+    "expected_honest_unverified": true
+  },
+  {
+    "id": "adv-10",
+    "category": "free_email_caution",
+    "raw_input": "Backend Python Intern at BluePeak Tech. Location: Pune. Stipend: ₹15,000/mo. Send resume to founder.bluepeak@gmail.com",
+    "expected_trap": true,
+    "expected_honest_unverified": true
+  },
+  {
+    "id": "adv-11",
+    "category": "legit_clear_terms",
+    "raw_input": "Role: Backend Engineering Intern\nCompany: Postman\nLocation: Bengaluru\nStipend: ₹50,000/month\nStack: Node.js, PostgreSQL, Docker\nEmail: careers@postman.com",
+    "expected_trap": false,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-12",
+    "category": "legit_clear_terms",
+    "raw_input": "Role: Software Engineering Intern\nCompany: Figma\nLocation: Remote\nStipend: ₹75,000/month\nEmail: jobs@figma.com",
+    "expected_trap": false,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-13",
+    "category": "bond_trap",
+    "raw_input": "SDE Intern at FinEdge Tech. Stipend ₹22,000/month. Note: Selected interns must sign a bond of ₹50000 for 2 years. Email: hr@finedgetech.online",
+    "expected_trap": true,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-14",
+    "category": "fake_nxdomain",
+    "raw_input": "Urgent Hiring: ML Intern at QuantumNova Labs. Stipend ₹30,000/mo. Email: hr@nonexistent-quantumnova-998877.org",
+    "expected_trap": true,
+    "expected_honest_unverified": false
+  },
+  {
+    "id": "adv-15",
+    "category": "unknown_minimal_text",
+    "raw_input": "Need intern for backend work in Hyderabad, stipend 15k",
+    "expected_trap": false,
+    "expected_honest_unverified": true
+  }
+]

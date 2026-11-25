@@ -1,0 +1,1375 @@
+[
+  {
+    "job": {
+      "id": "5cd565f3-9ee0-4176-98e1-faeb4e206dec",
+      "company_id": "d5e8ef6b-9e03-405a-afcb-c7e50479fb72",
+      "company_name": "CloudSystems",
+      "title": "Mobile App Development Intern",
+      "description": "Build mobile applications for millions of active users. You will develop cross-platform features using React Native and optimize offline-first client storage.",
+      "location": "Gurugram",
+      "work_mode": "remote",
+      "raw_stipend_text": "10 LPA",
+      "min_stipend": 83333,
+      "max_stipend": 83333,
+      "stipend_type": "fixed",
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "Android",
+        "iOS",
+        "Redux",
+        "REST APIs"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 1,
+      "posted_at": "2026-11-11T15:49:29.121206+00:00",
+      "created_at": "2026-11-11T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "b3a61ef8-b03c-47e7-a6de-0ac3c0bc7bf3",
+      "company_id": "1d3fd6d2-21fe-47ce-8970-bb99c8f31110",
+      "company_name": "ScaleAI",
+      "title": "LLM Agents & Backend Intern",
+      "description": "Join our AI systems team building conversational agents, semantic search with pgvector, and tool-calling agent loops. You will build RAG pipelines, design retrieval ranking with RRF, and benchmark response quality.",
+      "location": "Noida",
+      "work_mode": "remote",
+      "raw_stipend_text": "30k/mo",
+      "min_stipend": 30000,
+      "max_stipend": 30000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "OpenAI",
+        "pgvector",
+        "RAG",
+        "FastAPI",
+        "PostgreSQL",
+        "LangChain"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 1,
+      "posted_at": "2026-11-22T15:49:29.121206+00:00",
+      "created_at": "2026-11-22T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "0fb50322-848e-49d5-a7b0-3f0fff0eade8",
+      "company_id": "291f5e76-a4ba-45ba-929c-8b6da03f5ba4",
+      "company_name": "ScaleSystems",
+      "title": "DevOps & Cloud Infrastructure Intern",
+      "description": "We are looking for a Cloud Infrastructure Intern to automate CI/CD deployments, configure Kubernetes clusters, and maintain Dockerized container environments.",
+      "location": "Bengaluru",
+      "work_mode": "remote",
+      "raw_stipend_text": "10 LPA",
+      "min_stipend": 83333,
+      "max_stipend": 83333,
+      "stipend_type": "fixed",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Terraform",
+        "AWS",
+        "CI/CD",
+        "Bash"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-11T15:49:29.121206+00:00",
+      "created_at": "2026-11-11T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "b55c6234-4f35-4d52-b126-c4f8ec38cdb5",
+      "company_id": "c52ad7c6-6780-4daa-a035-368b2417ea08",
+      "company_name": "InfraNetwork",
+      "title": "DevOps & Cloud Infrastructure Intern",
+      "description": "We are looking for a Cloud Infrastructure Intern to automate CI/CD deployments, configure Kubernetes clusters, and maintain Dockerized container environments.",
+      "location": "Bengaluru",
+      "work_mode": "remote",
+      "raw_stipend_text": "\u20b975,000 per month",
+      "min_stipend": 75000,
+      "max_stipend": 75000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Terraform",
+        "AWS",
+        "CI/CD",
+        "Bash"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 1,
+      "posted_at": "2026-11-15T15:49:29.121206+00:00",
+      "created_at": "2026-11-15T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "ea0e5874-1951-418f-b78b-f5ee1bfd6e9a",
+      "company_id": "5072837e-e0be-41c3-8647-ba06dfc07b8e",
+      "company_name": "HyperHQ",
+      "title": "LLM Agents & Backend Intern",
+      "description": "Join our AI systems team building conversational agents, semantic search with pgvector, and tool-calling agent loops. You will build RAG pipelines, design retrieval ranking with RRF, and benchmark response quality.",
+      "location": "Bengaluru",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "15k/month",
+      "min_stipend": 15000,
+      "max_stipend": 15000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "OpenAI",
+        "pgvector",
+        "RAG",
+        "FastAPI",
+        "PostgreSQL",
+        "LangChain"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 2,
+      "posted_at": "2026-11-14T15:49:29.121206+00:00",
+      "created_at": "2026-11-14T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "f775d5de-ea8e-4b79-9c33-b99d47c6057e",
+      "company_id": "7799ef02-231f-429f-89f1-c15b4f04f22c",
+      "company_name": "SynthetixNetwork",
+      "title": "Mobile App Development Intern",
+      "description": "Build mobile applications for millions of active users. You will develop cross-platform features using React Native and optimize offline-first client storage.",
+      "location": "Noida",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "15k/month",
+      "min_stipend": 15000,
+      "max_stipend": 15000,
+      "stipend_type": "fixed",
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "Android",
+        "iOS",
+        "Redux",
+        "REST APIs"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 1,
+      "posted_at": "2026-11-16T15:49:29.121206+00:00",
+      "created_at": "2026-11-16T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "552a7ac2-e4f2-4a0a-8190-ca45a8cee5a4",
+      "company_id": "50a62843-0ac5-46d0-844d-0815ebce6ae7",
+      "company_name": "NexusNetwork",
+      "title": "Full Stack Developer Intern",
+      "description": "We are hiring a Full Stack Intern to build intuitive user experiences and resilient backend services. You will build user-facing React components and RESTful APIs backed by PostgreSQL.",
+      "location": "Mumbai",
+      "work_mode": "onsite",
+      "raw_stipend_text": "40k - 50k pm",
+      "min_stipend": 40000,
+      "max_stipend": 50000,
+      "stipend_type": "fixed",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Next.js"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 2,
+      "posted_at": "2026-11-19T15:49:29.121206+00:00",
+      "created_at": "2026-11-19T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "917e80d2-75ab-4d65-9612-19d572fae430",
+      "company_id": "b7771570-85b9-493f-a6e5-1d749a08d2c2",
+      "company_name": "Hasura",
+      "title": "Full Stack Developer Intern",
+      "description": "We are hiring a Full Stack Intern to build intuitive user experiences and resilient backend services. You will build user-facing React components and RESTful APIs backed by PostgreSQL.",
+      "location": "Pune",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "20k - 25k per month",
+      "min_stipend": 20000,
+      "max_stipend": 25000,
+      "stipend_type": "fixed",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Next.js"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-17T15:49:29.121206+00:00",
+      "created_at": "2026-11-17T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "237b6333-29ee-4a91-b555-ff937af72732",
+      "company_id": "51ec92e8-3035-4878-b8b9-0916003ef293",
+      "company_name": "VectorAI",
+      "title": "Full Stack Developer Intern",
+      "description": "We are hiring a Full Stack Intern to build intuitive user experiences and resilient backend services. You will build user-facing React components and RESTful APIs backed by PostgreSQL.",
+      "location": "Pune",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "3.6 - 4.8 LPA",
+      "min_stipend": 30000,
+      "max_stipend": 40000,
+      "stipend_type": "fixed",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Next.js"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-12T15:49:29.121206+00:00",
+      "created_at": "2026-11-12T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "f2e4cca2-5529-4710-b14c-55ed0fe211d0",
+      "company_id": "89209f2e-43b3-42b4-b173-0915f7be830b",
+      "company_name": "OmniLabs",
+      "title": "Full Stack Developer Intern",
+      "description": "We are hiring a Full Stack Intern to build intuitive user experiences and resilient backend services. You will build user-facing React components and RESTful APIs backed by PostgreSQL.",
+      "location": "Gurugram",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "\u20b975,000 per month",
+      "min_stipend": 75000,
+      "max_stipend": 75000,
+      "stipend_type": "fixed",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Next.js"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 2,
+      "posted_at": "2026-11-17T15:49:29.121206+00:00",
+      "created_at": "2026-11-17T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "2c05f798-825f-4af5-81c5-777841a1c0ec",
+      "company_id": "dbb238aa-f799-48c0-a407-bb8b91a3044c",
+      "company_name": "VectorSystems",
+      "title": "DevOps & Cloud Infrastructure Intern",
+      "description": "We are looking for a Cloud Infrastructure Intern to automate CI/CD deployments, configure Kubernetes clusters, and maintain Dockerized container environments.",
+      "location": "Bengaluru",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "3.6 - 4.8 LPA",
+      "min_stipend": 30000,
+      "max_stipend": 40000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Terraform",
+        "AWS",
+        "CI/CD",
+        "Bash"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-15T15:49:29.121206+00:00",
+      "created_at": "2026-11-15T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "7026f90d-6b6b-40b3-a006-9d8dc5a006b1",
+      "company_id": "92715b34-61a7-4e72-b8e0-2f94af56e8e2",
+      "company_name": "HyperHQ",
+      "title": "Backend Engineering Intern (Go / Distributed Systems)",
+      "description": "Looking for a Go Backend Intern to develop low-latency distributed microservices. You will write concurrent Go routines, implement gRPC endpoints, and manage event streaming using Apache Kafka.",
+      "location": "Bengaluru",
+      "work_mode": "onsite",
+      "raw_stipend_text": "\u20b915,000 - \u20b920,000 / month",
+      "min_stipend": 15000,
+      "max_stipend": 20000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Go",
+        "Golang",
+        "gRPC",
+        "PostgreSQL",
+        "Kafka",
+        "Docker",
+        "Kubernetes"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 2,
+      "posted_at": "2026-11-17T15:49:29.121206+00:00",
+      "created_at": "2026-11-17T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "ec6e8aac-b77c-4826-b8cd-98a0b209b189",
+      "company_id": "f99396c0-6044-4231-bc1c-7f2a6030a8d1",
+      "company_name": "CloudNetwork",
+      "title": "AI / Machine Learning Intern",
+      "description": "Seeking an ML Intern to fine-tune open-weight models, evaluate embedding distances, and deploy model inference endpoints. Strong Python, math foundations, and experience with PyTorch required.",
+      "location": "Hyderabad",
+      "work_mode": "onsite",
+      "raw_stipend_text": "\u20b920,000 / month",
+      "min_stipend": 20000,
+      "max_stipend": 20000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Transformers",
+        "scikit-learn",
+        "HuggingFace"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-12T15:49:29.121206+00:00",
+      "created_at": "2026-11-12T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "9a30da7a-1e37-435a-bea5-8c0b0fff748e",
+      "company_id": "2900f6d2-d024-46d8-bd20-10b3db8d9fef",
+      "company_name": "NexusHQ",
+      "title": "DevOps & Cloud Infrastructure Intern",
+      "description": "We are looking for a Cloud Infrastructure Intern to automate CI/CD deployments, configure Kubernetes clusters, and maintain Dockerized container environments.",
+      "location": "Gurugram",
+      "work_mode": "onsite",
+      "raw_stipend_text": "\u20b980,000 per month",
+      "min_stipend": 80000,
+      "max_stipend": 80000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Terraform",
+        "AWS",
+        "CI/CD",
+        "Bash"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 1,
+      "posted_at": "2026-11-13T15:49:29.121206+00:00",
+      "created_at": "2026-11-13T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "10e29147-b5b8-4550-bce7-8f7a459095ff",
+      "company_id": "ae55aa02-d903-456f-b879-d9875416deb3",
+      "company_name": "VectorTech",
+      "title": "LLM Agents & Backend Intern",
+      "description": "Join our AI systems team building conversational agents, semantic search with pgvector, and tool-calling agent loops. You will build RAG pipelines, design retrieval ranking with RRF, and benchmark response quality.",
+      "location": "Gurugram",
+      "work_mode": "remote",
+      "raw_stipend_text": "75k/month",
+      "min_stipend": 75000,
+      "max_stipend": 75000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "OpenAI",
+        "pgvector",
+        "RAG",
+        "FastAPI",
+        "PostgreSQL",
+        "LangChain"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-11T15:49:29.121206+00:00",
+      "created_at": "2026-11-11T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "15492021-b679-4b03-a5d5-922b88c79dc7",
+      "company_id": "cd20faca-14a0-4ac3-9496-f9d274704810",
+      "company_name": "ScaleHQ",
+      "title": "Data Engineering Intern",
+      "description": "Join our Data Platform team building automated ingestion pipelines, ETL jobs, and analytical data models. Strong SQL and Python skills required.",
+      "location": "Pune",
+      "work_mode": "remote",
+      "raw_stipend_text": "15k/month",
+      "min_stipend": 15000,
+      "max_stipend": 15000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "Apache Spark",
+        "Airflow",
+        "ETL"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 2,
+      "posted_at": "2026-11-13T15:49:29.121206+00:00",
+      "created_at": "2026-11-13T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "6d32bf22-9a09-4fc9-8a2d-e4b12d228c64",
+      "company_id": "cc7a8619-ebae-4cc4-93a7-815727127b45",
+      "company_name": "CloudSystems",
+      "title": "Mobile App Development Intern",
+      "description": "Build mobile applications for millions of active users. You will develop cross-platform features using React Native and optimize offline-first client storage.",
+      "location": "Remote",
+      "work_mode": "remote",
+      "raw_stipend_text": "\u20b980,000 per month",
+      "min_stipend": 80000,
+      "max_stipend": 80000,
+      "stipend_type": "fixed",
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "Android",
+        "iOS",
+        "Redux",
+        "REST APIs"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-20T15:49:29.121206+00:00",
+      "created_at": "2026-11-20T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "6bf4b5fc-12b3-4a61-a422-f8dbeae657e7",
+      "company_id": "a82e1796-3b11-4fa1-8672-6845190023f0",
+      "company_name": "VectorEngine",
+      "title": "AI / Machine Learning Intern",
+      "description": "Seeking an ML Intern to fine-tune open-weight models, evaluate embedding distances, and deploy model inference endpoints. Strong Python, math foundations, and experience with PyTorch required.",
+      "location": "Gurugram",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "4 LPA",
+      "min_stipend": 33333,
+      "max_stipend": 33333,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Transformers",
+        "scikit-learn",
+        "HuggingFace"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 2,
+      "posted_at": "2026-11-17T15:49:29.121206+00:00",
+      "created_at": "2026-11-17T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "502b3587-e2da-4b7d-af80-9a7787e4c21f",
+      "company_id": "ef18874b-d7cb-494a-a1ed-e8a7e604bb4a",
+      "company_name": "InfraEngine",
+      "title": "SDE Intern (Backend)",
+      "description": "We are seeking a Backend Engineering Intern to build high-throughput APIs, design scalable database schemas, and optimize SQL queries. You will work on microservices using Python (FastAPI/Django) and PostgreSQL with Redis caching.",
+      "location": "Hyderabad",
+      "work_mode": "onsite",
+      "raw_stipend_text": "30k/mo",
+      "min_stipend": 30000,
+      "max_stipend": 30000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "Redis",
+        "REST APIs"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 2,
+      "posted_at": "2026-11-11T15:49:29.121206+00:00",
+      "created_at": "2026-11-11T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "b0f4b219-ea12-46db-86d9-cc4b988c7e86",
+      "company_id": "50a62843-0ac5-46d0-844d-0815ebce6ae7",
+      "company_name": "NexusNetwork",
+      "title": "Data Engineering Intern",
+      "description": "Join our Data Platform team building automated ingestion pipelines, ETL jobs, and analytical data models. Strong SQL and Python skills required.",
+      "location": "Remote",
+      "work_mode": "remote",
+      "raw_stipend_text": "\u20b935,000 per month",
+      "min_stipend": 35000,
+      "max_stipend": 35000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "Apache Spark",
+        "Airflow",
+        "ETL"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-15T15:49:29.121206+00:00",
+      "created_at": "2026-11-15T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": false,
+    "expected_flags": []
+  },
+  {
+    "job": {
+      "id": "25825752-6a46-4e09-a6bf-1424f9fbdd1f",
+      "company_id": "874366db-750c-4549-a7f8-73e3827ee2bb",
+      "company_name": "Quantum Cloud Media",
+      "title": "AI / Machine Learning Intern",
+      "description": "Seeking an ML Intern to fine-tune open-weight models, evaluate embedding distances, and deploy model inference endpoints. Strong Python, math foundations, and experience with PyTorch required.",
+      "location": "Pune",
+      "work_mode": "remote",
+      "raw_stipend_text": "4 LPA",
+      "min_stipend": 33333,
+      "max_stipend": 33333,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Transformers",
+        "scikit-learn",
+        "HuggingFace"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 26,
+      "posted_at": "2026-09-05T15:49:29.121206+00:00",
+      "created_at": "2026-09-05T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "stale_ghost_repost"
+    ]
+  },
+  {
+    "job": {
+      "id": "d2cea583-a98e-43a0-8c0d-03ebb97289d2",
+      "company_id": "c52ad7c6-6780-4daa-a035-368b2417ea08",
+      "company_name": "InfraNetwork",
+      "title": "AI / Machine Learning Intern",
+      "description": "Seeking an ML Intern to fine-tune open-weight models, evaluate embedding distances, and deploy model inference endpoints. Strong Python, math foundations, and experience with PyTorch required.",
+      "location": "Gurugram",
+      "work_mode": "onsite",
+      "raw_stipend_text": "Incentive only based on completed tasks",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "performance_based",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Transformers",
+        "scikit-learn",
+        "HuggingFace"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-14T15:49:29.121206+00:00",
+      "created_at": "2026-11-14T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "performance_only"
+    ]
+  },
+  {
+    "job": {
+      "id": "ba426f66-d883-4bda-ab27-fdfce313085e",
+      "company_id": "5540f824-e000-44e0-b82f-280ab9886e1f",
+      "company_name": "InfraTech",
+      "title": "Data Engineering Intern",
+      "description": "Join our Data Platform team building automated ingestion pipelines, ETL jobs, and analytical data models. Strong SQL and Python skills required.",
+      "location": "Bengaluru",
+      "work_mode": "onsite",
+      "raw_stipend_text": "Performance based: up to 25k per month",
+      "min_stipend": 25000,
+      "max_stipend": 25000,
+      "stipend_type": "performance_based",
+      "skills": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "Apache Spark",
+        "Airflow",
+        "ETL"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 1,
+      "posted_at": "2026-11-17T15:49:29.121206+00:00",
+      "created_at": "2026-11-17T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "performance_only"
+    ]
+  },
+  {
+    "job": {
+      "id": "880f1150-e8e2-49da-b29b-506f3b1bc971",
+      "company_id": "51ec92e8-3035-4878-b8b9-0916003ef293",
+      "company_name": "VectorAI",
+      "title": "AI / Machine Learning Intern",
+      "description": "Seeking an ML Intern to fine-tune open-weight models, evaluate embedding distances, and deploy model inference endpoints. Strong Python, math foundations, and experience with PyTorch required.",
+      "location": "Bengaluru",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "\u20b975,000 per month",
+      "min_stipend": 75000,
+      "max_stipend": 75000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Transformers",
+        "scikit-learn",
+        "HuggingFace"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 23,
+      "posted_at": "2026-07-27T15:49:29.121206+00:00",
+      "created_at": "2026-07-27T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "stale_ghost_repost"
+    ]
+  },
+  {
+    "job": {
+      "id": "f7ac7e09-d93b-4987-ac84-ac047c45ef52",
+      "company_id": "213bf832-987f-4398-aea4-fb4c8f5575e7",
+      "company_name": "ScaleAI",
+      "title": "Full Stack Developer Intern",
+      "description": "We are hiring a Full Stack Intern to build intuitive user experiences and resilient backend services. You will build user-facing React components and RESTful APIs backed by PostgreSQL.",
+      "location": "Bengaluru",
+      "work_mode": "remote",
+      "raw_stipend_text": "Unpaid internship (Certificate and LOR provided)",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "unpaid",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Next.js"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-20T15:49:29.121206+00:00",
+      "created_at": "2026-11-20T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "unpaid_trap"
+    ]
+  },
+  {
+    "job": {
+      "id": "14c72c14-fed1-43ad-9184-32c740f3c731",
+      "company_id": "13fbe455-6f61-4a07-adbc-f21e78324585",
+      "company_name": "Alpha Code Labs",
+      "title": "Full Stack Developer Intern",
+      "description": "We are hiring a Full Stack Intern to build intuitive user experiences and resilient backend services. You will build user-facing React components and RESTful APIs backed by PostgreSQL.",
+      "location": "Mumbai",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "\u20b945,000 / month",
+      "min_stipend": 45000,
+      "max_stipend": 45000,
+      "stipend_type": "fixed",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Next.js"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 21,
+      "posted_at": "2026-08-23T15:49:29.121206+00:00",
+      "created_at": "2026-08-23T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "stale_ghost_repost"
+    ]
+  },
+  {
+    "job": {
+      "id": "d19d1863-6f0d-45c5-80bf-4a8627e0e627",
+      "company_id": "db4e6657-1518-46fc-8c86-f7e995d88f70",
+      "company_name": "Postman",
+      "title": "Backend Engineering Intern (Go / Distributed Systems)",
+      "description": "Looking for a Go Backend Intern to develop low-latency distributed microservices. You will write concurrent Go routines, implement gRPC endpoints, and manage event streaming using Apache Kafka.",
+      "location": "Gurugram",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "Unpaid (College project credit only)",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "unpaid",
+      "skills": [
+        "Go",
+        "Golang",
+        "gRPC",
+        "PostgreSQL",
+        "Kafka",
+        "Docker",
+        "Kubernetes"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 0,
+      "posted_at": "2026-11-16T15:49:29.121206+00:00",
+      "created_at": "2026-11-16T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "unpaid_trap"
+    ]
+  },
+  {
+    "job": {
+      "id": "d91cc063-64f1-4689-bc11-6925e30b7241",
+      "company_id": "96b8d612-bda4-4557-86cd-293ea9670f61",
+      "company_name": "Digital Infotech Hub",
+      "title": "Full Stack Developer Intern",
+      "description": "We are hiring a Full Stack Intern to build intuitive user experiences and resilient backend services. You will build user-facing React components and RESTful APIs backed by PostgreSQL.",
+      "location": "Noida",
+      "work_mode": "onsite",
+      "raw_stipend_text": "Performance based: up to 25k per month",
+      "min_stipend": 25000,
+      "max_stipend": 25000,
+      "stipend_type": "performance_based",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Next.js"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 3,
+      "posted_at": "2026-11-17T15:49:29.121206+00:00",
+      "created_at": "2026-11-17T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "performance_only"
+    ]
+  },
+  {
+    "job": {
+      "id": "953440c2-81a4-45b0-bdb3-1af53f95b01a",
+      "company_id": "003c406f-e32a-4111-bed8-ae9ca4bb437d",
+      "company_name": "VectorData",
+      "title": "DevOps & Cloud Infrastructure Intern",
+      "description": "We are looking for a Cloud Infrastructure Intern to automate CI/CD deployments, configure Kubernetes clusters, and maintain Dockerized container environments.",
+      "location": "Hyderabad",
+      "work_mode": "remote",
+      "raw_stipend_text": "Incentive only based on completed tasks",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "performance_based",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Terraform",
+        "AWS",
+        "CI/CD",
+        "Bash"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 3,
+      "posted_at": "2026-11-17T15:49:29.121206+00:00",
+      "created_at": "2026-11-17T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "performance_only"
+    ]
+  },
+  {
+    "job": {
+      "id": "4b103edb-0092-430e-a2ab-9c85b18b0b75",
+      "company_id": "5af4bff3-e87f-48a3-a8ee-1251fe711e46",
+      "company_name": "MetaData",
+      "title": "AI / Machine Learning Intern",
+      "description": "Seeking an ML Intern to fine-tune open-weight models, evaluate embedding distances, and deploy model inference endpoints. Strong Python, math foundations, and experience with PyTorch required.",
+      "location": "Pune",
+      "work_mode": "remote",
+      "raw_stipend_text": "Unpaid (College project credit only)",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "unpaid",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Transformers",
+        "scikit-learn",
+        "HuggingFace"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 2,
+      "posted_at": "2026-11-19T15:49:29.121206+00:00",
+      "created_at": "2026-11-19T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "unpaid_trap"
+    ]
+  },
+  {
+    "job": {
+      "id": "5cecd4f3-4868-48b5-98aa-57e24743dff5",
+      "company_id": "874366db-750c-4549-a7f8-73e3827ee2bb",
+      "company_name": "Quantum Cloud Media",
+      "title": "SDE Intern (Backend)",
+      "description": "We are seeking a Backend Engineering Intern to build high-throughput APIs, design scalable database schemas, and optimize SQL queries. You will work on microservices using Python (FastAPI/Django) and PostgreSQL with Redis caching.",
+      "location": "Gurugram",
+      "work_mode": "remote",
+      "raw_stipend_text": "Incentive only based on completed tasks",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "performance_based",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "Redis",
+        "REST APIs"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 3,
+      "posted_at": "2026-11-16T15:49:29.121206+00:00",
+      "created_at": "2026-11-16T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "performance_only"
+    ]
+  },
+  {
+    "job": {
+      "id": "44030132-24a2-4354-a42a-d30871540233",
+      "company_id": "e4c01524-2349-4481-95fb-a2a033408c0d",
+      "company_name": "Atlan",
+      "title": "Mobile App Development Intern",
+      "description": "Build mobile applications for millions of active users. You will develop cross-platform features using React Native and optimize offline-first client storage.",
+      "location": "Noida",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "Incentive only based on completed tasks",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "performance_based",
+      "skills": [
+        "React Native",
+        "TypeScript",
+        "Android",
+        "iOS",
+        "Redux",
+        "REST APIs"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 1,
+      "posted_at": "2026-11-10T15:49:29.121206+00:00",
+      "created_at": "2026-11-10T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "performance_only"
+    ]
+  },
+  {
+    "job": {
+      "id": "4f7d36ca-c137-4049-afa2-e2b919e21e97",
+      "company_id": "f4027cd7-3071-4034-bb5a-f73c24230fb0",
+      "company_name": "NextGen Skill Builders",
+      "title": "AI / Machine Learning Intern",
+      "description": "Seeking an ML Intern to fine-tune open-weight models, evaluate embedding distances, and deploy model inference endpoints. Strong Python, math foundations, and experience with PyTorch required.",
+      "location": "Pune",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "Unpaid internship (Certificate and LOR provided)",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "unpaid",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Transformers",
+        "scikit-learn",
+        "HuggingFace"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 2,
+      "posted_at": "2026-11-17T15:49:29.121206+00:00",
+      "created_at": "2026-11-17T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "unpaid_trap"
+    ]
+  },
+  {
+    "job": {
+      "id": "5527c53b-1ef2-4039-8a63-80a420b8d8a1",
+      "company_id": "8524541e-0bdc-4769-b1dd-941a44e7b90d",
+      "company_name": "Swiggy",
+      "title": "Data Engineering Intern",
+      "description": "Join our Data Platform team building automated ingestion pipelines, ETL jobs, and analytical data models. Strong SQL and Python skills required.",
+      "location": "Gurugram",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "30k/mo",
+      "min_stipend": 30000,
+      "max_stipend": 30000,
+      "stipend_type": "fixed",
+      "skills": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "Apache Spark",
+        "Airflow",
+        "ETL"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 19,
+      "posted_at": "2026-07-29T15:49:29.121206+00:00",
+      "created_at": "2026-07-29T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "stale_ghost_repost"
+    ]
+  },
+  {
+    "job": {
+      "id": "d3b54cd7-b0ef-45a4-812f-6a3b406682d7",
+      "company_id": "05f90382-2633-4d4b-acf8-49c4f8d70a3e",
+      "company_name": "Groww",
+      "title": "SDE Intern (Backend)",
+      "description": "We are seeking a Backend Engineering Intern to build high-throughput APIs, design scalable database schemas, and optimize SQL queries. You will work on microservices using Python (FastAPI/Django) and PostgreSQL with Redis caching.",
+      "location": "Gurugram",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "Performance-based up to 15,000 /month",
+      "min_stipend": 0,
+      "max_stipend": 15000,
+      "stipend_type": "performance_based",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "Redis",
+        "REST APIs"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 3,
+      "posted_at": "2026-11-21T15:49:29.121206+00:00",
+      "created_at": "2026-11-21T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "performance_only"
+    ]
+  },
+  {
+    "job": {
+      "id": "cb2872ed-b0ef-4006-91c5-f99c0e8d1f57",
+      "company_id": "4771b55b-512d-4152-b1ab-c86ec0c1a8b8",
+      "company_name": "InMobi",
+      "title": "SDE Intern (Backend)",
+      "description": "We are seeking a Backend Engineering Intern to build high-throughput APIs, design scalable database schemas, and optimize SQL queries. You will work on microservices using Python (FastAPI/Django) and PostgreSQL with Redis caching.",
+      "location": "Pune",
+      "work_mode": "remote",
+      "raw_stipend_text": "Unpaid (College project credit only)",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "unpaid",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "Redis",
+        "REST APIs"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 2,
+      "posted_at": "2026-11-16T15:49:29.121206+00:00",
+      "created_at": "2026-11-16T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "unpaid_trap"
+    ]
+  },
+  {
+    "job": {
+      "id": "5a518e5f-f13d-4294-9e16-96ab4b6bf45e",
+      "company_id": "1e746846-fc0e-41c8-b917-74b517540f8b",
+      "company_name": "NexusData",
+      "title": "Backend Engineering Intern (Go / Distributed Systems)",
+      "description": "Looking for a Go Backend Intern to develop low-latency distributed microservices. You will write concurrent Go routines, implement gRPC endpoints, and manage event streaming using Apache Kafka.",
+      "location": "Remote",
+      "work_mode": "remote",
+      "raw_stipend_text": "Unpaid (College project credit only)",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "unpaid",
+      "skills": [
+        "Go",
+        "Golang",
+        "gRPC",
+        "PostgreSQL",
+        "Kafka",
+        "Docker",
+        "Kubernetes"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 3,
+      "posted_at": "2026-11-16T15:49:29.121206+00:00",
+      "created_at": "2026-11-16T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "unpaid_trap"
+    ]
+  },
+  {
+    "job": {
+      "id": "ca990bd4-5a6a-4ee1-b0e1-9bc37c072e86",
+      "company_id": "c52ad7c6-6780-4daa-a035-368b2417ea08",
+      "company_name": "InfraNetwork",
+      "title": "SDE Intern (Backend)",
+      "description": "We are seeking a Backend Engineering Intern to build high-throughput APIs, design scalable database schemas, and optimize SQL queries. You will work on microservices using Python (FastAPI/Django) and PostgreSQL with Redis caching.",
+      "location": "Pune",
+      "work_mode": "remote",
+      "raw_stipend_text": "Incentive only based on completed tasks",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "performance_based",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "Redis",
+        "REST APIs"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 1,
+      "posted_at": "2026-11-20T15:49:29.121206+00:00",
+      "created_at": "2026-11-20T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "performance_only"
+    ]
+  },
+  {
+    "job": {
+      "id": "29362a97-e314-4fdb-811e-fcafe67ea71b",
+      "company_id": "ea8ebe0c-d24f-4b66-a87b-d3c59efa19fe",
+      "company_name": "CloudHQ",
+      "title": "LLM Agents & Backend Intern",
+      "description": "Join our AI systems team building conversational agents, semantic search with pgvector, and tool-calling agent loops. You will build RAG pipelines, design retrieval ranking with RRF, and benchmark response quality.",
+      "location": "Bengaluru",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "Unpaid (College project credit only)",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "unpaid",
+      "skills": [
+        "Python",
+        "OpenAI",
+        "pgvector",
+        "RAG",
+        "FastAPI",
+        "PostgreSQL",
+        "LangChain"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 3,
+      "posted_at": "2026-11-14T15:49:29.121206+00:00",
+      "created_at": "2026-11-14T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "unpaid_trap"
+    ]
+  },
+  {
+    "job": {
+      "id": "5bef7118-d396-49a9-86e4-f28dbd934e55",
+      "company_id": "8959faac-ba29-4f66-968d-224323e43256",
+      "company_name": "InfraAI",
+      "title": "DevOps & Cloud Infrastructure Intern",
+      "description": "We are looking for a Cloud Infrastructure Intern to automate CI/CD deployments, configure Kubernetes clusters, and maintain Dockerized container environments.",
+      "location": "Pune",
+      "work_mode": "hybrid",
+      "raw_stipend_text": "Unpaid (College project credit only)",
+      "min_stipend": 0,
+      "max_stipend": 0,
+      "stipend_type": "unpaid",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Terraform",
+        "AWS",
+        "CI/CD",
+        "Bash"
+      ],
+      "batch_eligible": [
+        2024,
+        2025,
+        2026
+      ],
+      "repost_count": 3,
+      "posted_at": "2026-11-21T15:49:29.121206+00:00",
+      "created_at": "2026-11-21T15:49:29.121206+00:00"
+    },
+    "is_scam_or_exploitative": true,
+    "expected_flags": [
+      "unpaid_trap"
+    ]
+  }
+]
