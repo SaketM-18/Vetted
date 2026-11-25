@@ -26,6 +26,9 @@
   </script>
 
   <style>
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
     body {
       background-color: #FAF8F5;
       color: #1C1917;
@@ -58,10 +61,86 @@
       from { opacity: 0; transform: translateY(8px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+    @keyframes fadeOnly {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
     .animate-sun-1 { animation: sunDrift1 12s ease-in-out infinite alternate; }
     .animate-sun-2 { animation: sunDrift2 15s ease-in-out infinite alternate; }
     .animate-sun-3 { animation: sunDrift3 11s ease-in-out infinite alternate; }
-    .animate-fade-up { animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-fade-up { animation: fadeUp 250ms var(--ease-out) both; }
+
+    /* Button press feedback */
+    .btn-press {
+      transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .btn-press:active {
+      transform: scale(0.97);
+    }
+
+    /* Job card staggered entrance + pointer-gated hover */
+    .job-card {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUp 250ms var(--ease-out) both;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .job-card:nth-child(2) { animation-delay: 40ms; }
+    .job-card:nth-child(3) { animation-delay: 80ms; }
+    .job-card:nth-child(4) { animation-delay: 120ms; }
+    .job-card:nth-child(5) { animation-delay: 160ms; }
+    .job-card:nth-child(n+6) { animation-delay: 200ms; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .job-card:hover {
+        border-color: #D6CFC4;
+        box-shadow: 0 4px 14px rgba(28, 25, 23, 0.06);
+      }
+    }
+
+    /* Modal backdrop & centered panel transitions */
+    .modal-backdrop {
+      opacity: 0;
+      transition: opacity 250ms var(--ease-out);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+    }
+    .modal-panel {
+      opacity: 0;
+      transform: scale(0.96);
+      transform-origin: center;
+      transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-sun-1,
+      .animate-sun-2,
+      .animate-sun-3 {
+        animation: none;
+      }
+      .animate-fade-up,
+      .job-card {
+        transform: none;
+        animation: fadeOnly 200ms ease both;
+        animation-delay: 0ms !important;
+      }
+      .btn-press:active {
+        transform: none;
+      }
+      .modal-panel {
+        transform: none;
+        transition: opacity 200ms ease;
+      }
+      .modal-backdrop {
+        transition: opacity 200ms ease;
+      }
+    }
   </style>
 </head>
 <body class="font-sans flex flex-col h-screen overflow-hidden text-base antialiased relative">
@@ -136,7 +215,7 @@
           class="flex-1 bg-transparent py-2 text-base text-stone-900 placeholder-stone-400 focus:outline-none resize-none leading-relaxed"
         ></textarea>
 
-        <button type="submit" aria-label="Send" class="h-9 w-9 rounded-xl bg-stone-900 hover:bg-[#D96B27] text-white flex items-center justify-center transition-colors flex-shrink-0">
+        <button type="submit" aria-label="Send" class="btn-press h-9 w-9 rounded-xl bg-stone-900 hover:bg-[#D96B27] text-white flex items-center justify-center flex-shrink-0">
           <i data-lucide="arrow-up" class="w-4 h-4"></i>
         </button>
       </form>
@@ -164,8 +243,8 @@
   </footer>
 
   <!-- Modal 1: WhatsApp / Telegram Forward Auditor -->
-  <div id="audit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/35 backdrop-blur-[2px] p-4">
-    <div class="bg-white border border-stone-200 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+  <div id="audit-modal" onclick="if (event.target === this) closeModal('audit-modal')" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/35 backdrop-blur-[2px] p-4">
+    <div class="modal-panel bg-white border border-stone-200 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h2 class="font-serif text-2xl text-stone-900">
           WhatsApp / Telegram Forward Auditor
@@ -188,7 +267,7 @@
 
       <textarea id="audit-input" rows="5" placeholder="Paste the forwarded message here..." class="w-full bg-[#FAF8F5] border border-stone-200 focus:border-stone-500 rounded-xl p-3.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none"></textarea>
 
-      <button onclick="runAudit()" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-[#D96B27] text-white font-medium text-sm transition-colors">
+      <button onclick="runAudit()" class="btn-press w-full py-2.5 rounded-xl bg-stone-900 hover:bg-[#D96B27] text-white font-medium text-sm">
         Check Message Safety
       </button>
 
@@ -197,8 +276,8 @@
   </div>
 
   <!-- Modal 2: Resume & Callback Check -->
-  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/35 backdrop-blur-[2px] p-4">
-    <div class="bg-white border border-stone-200 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+  <div id="resume-modal" onclick="if (event.target === this) closeModal('resume-modal')" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/35 backdrop-blur-[2px] p-4">
+    <div class="modal-panel bg-white border border-stone-200 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
           <h2 class="font-serif text-2xl text-stone-900">
@@ -230,7 +309,7 @@
 
       <textarea id="res-text" rows="5" placeholder="Paste your resume Skills & Projects section..." class="w-full bg-[#FAF8F5] border border-stone-200 focus:border-stone-500 rounded-xl p-3.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none"></textarea>
 
-      <button onclick="runResumeCheck()" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-[#D96B27] text-white font-medium text-sm transition-colors">
+      <button onclick="runResumeCheck()" class="btn-press w-full py-2.5 rounded-xl bg-stone-900 hover:bg-[#D96B27] text-white font-medium text-sm">
         See Callback Odds &amp; Skill Gaps
       </button>
 
@@ -359,7 +438,7 @@
       ).join('');
 
       return `
-        <div class="p-4 rounded-xl bg-white border border-stone-200 hover:border-stone-300 shadow-[0_1px_4px_rgba(28,25,23,0.03)] transition space-y-3">
+        <div class="job-card p-4 rounded-xl bg-white border border-stone-200 shadow-[0_1px_4px_rgba(28,25,23,0.03)] space-y-3">
           <div class="flex items-start justify-between gap-3">
             <div>
               <div class="text-sm text-stone-500">${escapeHtml(job.company_name)} · ${escapeHtml(job.location)} (${escapeHtml(job.work_mode)})</div>
@@ -389,11 +468,18 @@
       `;
     }
 
-    function openAuditModal() {
-      const m = document.getElementById('audit-modal');
+    function openModal(id) {
+      const m = document.getElementById(id);
       m.classList.remove('hidden');
       m.classList.add('flex');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => m.classList.add('is-open'));
+      });
       lucide.createIcons();
+    }
+
+    function openAuditModal() {
+      openModal('audit-modal');
     }
 
     function openResumeModal(jobId, label) {
@@ -401,17 +487,30 @@
       document.getElementById('resume-target-label').textContent = label
         ? `Target: ${label}`
         : 'Comparing your projects against backend internship requirements';
-      const m = document.getElementById('resume-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-      lucide.createIcons();
+      openModal('resume-modal');
     }
 
     function closeModal(id) {
       const m = document.getElementById(id);
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      if (!m || m.classList.contains('hidden')) return;
+      m.classList.remove('is-open');
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      };
+      m.addEventListener('transitionend', finish, { once: true });
+      setTimeout(finish, 260);
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('audit-modal');
+        closeModal('resume-modal');
+      }
+    });
 
     const AUDIT_SAMPLES = {
       deposit: `URGENT HIRING: Python Backend Intern
@@ -478,7 +577,7 @@ Contact: hiring@razorpay.com`
         `).join('');
 
         out.innerHTML = `
-          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-3 text-sm">
+          <div class="animate-fade-up p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-3 text-sm">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <span class="px-3 py-0.5 rounded-full font-medium border ${v.cls}">${v.label}</span>
               <span class="text-xs text-stone-500">${escapeHtml(data.company_name)}</span>
@@ -564,7 +663,7 @@ PROJECTS:
         ).join('');
 
         out.innerHTML = `
-          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-3 text-sm">
+          <div class="animate-fade-up p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-3 text-sm">
             <div class="flex items-center justify-between pb-2 border-b border-stone-200">
               <span class="font-medium text-stone-900">${escapeHtml(data.target_job_title)}</span>
               <span class="text-base font-semibold ${pctColor}">${pct}% Callback Odds</span>
