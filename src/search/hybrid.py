@@ -280,8 +280,9 @@ class HybridSearchEngine:
         try:
             conn = get_db_connection()
             with conn.cursor() as cur:
-                cur.execute("SELECT COUNT(*) FROM jobs WHERE embedding IS NOT NULL;")
-                embedded_count = cur.fetchone()[0]
+                cur.execute("SELECT COUNT(*) AS cnt FROM jobs WHERE embedding IS NOT NULL;")
+                row_cnt = cur.fetchone()
+                embedded_count = row_cnt["cnt"] if isinstance(row_cnt, dict) else row_cnt[0]
                 if embedded_count == 0:
                     return None
 
@@ -314,9 +315,9 @@ class HybridSearchEngine:
                         FROM bm25 b
                         FULL OUTER JOIN vec v ON b.id = v.id
                     )
-                    SELECT j.id::text, c.name, j.title, j.description, j.location, j.work_mode,
+                    SELECT j.id::text AS id, c.name AS company_name, j.title, j.description, j.location, j.work_mode,
                            j.raw_stipend_text, j.min_stipend, j.max_stipend, j.stipend_type,
-                           j.skills, j.batch_eligible, j.repost_count, j.posted_at::text,
+                           j.skills, j.batch_eligible, j.repost_count, j.posted_at::text AS posted_at,
                            j.application_url, j.source,
                            f.bm25_rank, f.vector_rank, f.rrf_score
                     FROM fused f
@@ -332,22 +333,22 @@ class HybridSearchEngine:
             fused_results: List[Dict[str, Any]] = []
             for row in rows:
                 job = {
-                    "id": row[0],
-                    "company_name": row[1],
-                    "title": row[2],
-                    "description": row[3],
-                    "location": row[4],
-                    "work_mode": row[5],
-                    "raw_stipend_text": row[6],
-                    "min_stipend": row[7],
-                    "max_stipend": row[8],
-                    "stipend_type": row[9],
-                    "skills": list(row[10] or []),
-                    "batch_eligible": list(row[11] or []),
-                    "repost_count": row[12],
-                    "posted_at": row[13] or "",
-                    "application_url": row[14],
-                    "source": row[15],
+                    "id": row["id"],
+                    "company_name": row["company_name"],
+                    "title": row["title"],
+                    "description": row["description"],
+                    "location": row["location"],
+                    "work_mode": row["work_mode"],
+                    "raw_stipend_text": row["raw_stipend_text"],
+                    "min_stipend": row["min_stipend"],
+                    "max_stipend": row["max_stipend"],
+                    "stipend_type": row["stipend_type"],
+                    "skills": list(row["skills"] or []),
+                    "batch_eligible": list(row["batch_eligible"] or []),
+                    "repost_count": row["repost_count"],
+                    "posted_at": row["posted_at"] or "",
+                    "application_url": row["application_url"],
+                    "source": row["source"],
                 }
                 if not self._passes_filters(
                     job,
@@ -361,9 +362,9 @@ class HybridSearchEngine:
 
                 fused_results.append({
                     "job": job,
-                    "rrf_score": round(float(row[18]), 6),
-                    "bm25_rank": int(row[16]) if row[16] is not None else None,
-                    "vector_rank": int(row[17]) if row[17] is not None else None,
+                    "rrf_score": round(float(row["rrf_score"]), 6),
+                    "bm25_rank": int(row["bm25_rank"]) if row["bm25_rank"] is not None else None,
+                    "vector_rank": int(row["vector_rank"]) if row["vector_rank"] is not None else None,
                     "has_red_flags": (
                         job.get("stipend_type") in ["unpaid", "performance_based"]
                         or job.get("repost_count", 0) > 10
