@@ -1,5 +1,6 @@
 # Vetted — Live Company & Internship Verification Agent
 
+> **Live Demo:** [https://vetted-iccr.onrender.com/](https://vetted-iccr.onrender.com/)  
 > **Multi-source RAG due-diligence agent and hybrid job search backend.**  
 > *Built with FastAPI, PostgreSQL 16 (`pgvector` + `tsvector`), OpenAI/Gemini structured tool calling, Telegram Bot, and Docker.*
 
