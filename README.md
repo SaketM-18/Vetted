@@ -3,10 +3,9 @@
 > **Multi-source RAG due-diligence agent and hybrid job search backend.**  
 > *Built with FastAPI, PostgreSQL 16 (`pgvector` + `tsvector`), OpenAI/Gemini structured tool calling, Telegram Bot, and Docker.*
 
-[![Tests](https://img.shields.io/badge/tests-45%20passed-brightgreen.svg)]()
-[![Trap Precision](https://img.shields.io/badge/Trap_Precision-100%25-success.svg)]()
-[![Quote Grounding](https://img.shields.io/badge/Quote_Grounding-100%25-success.svg)]()
-[![Honesty Rate](https://img.shields.io/badge/Could_Not_Verify_Honesty-100%25-blue.svg)]()
+[![Tests](https://img.shields.io/badge/tests-48%20passed-brightgreen.svg)]()
+[![Real Jobs](https://img.shields.io/badge/real_jobs-3886-blue.svg)]()
+[![Eval Report](https://img.shields.io/badge/evals-docs%2FEVAL__REPORT.md-success.svg)](docs/EVAL_REPORT.md)
 
 ---
 
@@ -18,8 +17,8 @@ Students applying to internships—especially via WhatsApp/Telegram placement fo
 
 **Vetted** sits above job boards and messaging groups:
 - **Live Multi-Source RAG Verification (`POST /api/v1/verify`)**: Concurrently checks **DNS**, **live company website**, **official Greenhouse/Lever/Ashby ATS boards**, and **public GitHub org repositories**, chunks & indexes evidence into **PostgreSQL + `pgvector`**, and produces a cited due-diligence report—explicitly stating **"Couldn't verify"** when evidence is missing.
-- **Real Live Job Index (`scripts/fetch_real_jobs.py`)**: Ingests **2,100+ live tech roles** from official public JSON feeds (Greenhouse, Lever, Ashby, Remotive, Arbeitnow) into PostgreSQL (`tsvector` GIN + `pgvector` HNSW), ranked via **BM25 + TF-IDF cosine + Reciprocal Rank Fusion (RRF)** with India-aware location filtering.
-- **Evidence-Backed Fit & Callback Predictor (`POST /api/v1/applicant/predict-callback`)**: Checks hard blockers (graduation batch, onsite location) and distinguishes project-backed proof from bare keyword lists.
+- **Real Live Job Index (`scripts/fetch_real_jobs.py`)**: Ingests **3,880+ live roles** from official public JSON feeds (Greenhouse, Lever, Ashby, Remotive, Arbeitnow) into PostgreSQL (`tsvector` GIN + `pgvector` HNSW with 1536-dim `gemini-embedding-001` embeddings), ranked via native SQL **Hybrid RRF** + **LLM semantic reranking** (`src/search/semantic_reranker.py`) and **LLM intent parsing** (`src/agent/query_parser.py`).
+- **Evidence-Backed Fit & Callback Predictor (`POST /api/v1/applicant/predict-callback` & `/predict-callback-pdf`)**: Accepts pasted text or uploaded **PDF resumes**, checks hard blockers (graduation batch, onsite location), and distinguishes project-backed proof from bare keyword lists.
 - **Two Interfaces**: A sunny, light-themed **Web UI** (`http://localhost:8000/`) and a **Telegram Bot** (`src/interfaces/telegram_bot.py`) sharing the same FastAPI + Postgres backend.
 
 ---

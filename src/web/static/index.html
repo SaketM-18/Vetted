@@ -307,7 +307,13 @@
         <button onclick="fillResumeSample('unproven')" class="px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium transition-colors">Keywords without proof</button>
       </div>
 
-      <textarea id="res-text" rows="5" placeholder="Paste your resume Skills & Projects section..." class="w-full bg-[#FAF8F5] border border-stone-200 focus:border-stone-500 rounded-xl p-3.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none"></textarea>
+      <label for="res-pdf" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-dashed border-stone-300 hover:border-stone-400 cursor-pointer transition-colors text-sm">
+        <span id="res-pdf-label" class="text-stone-600 truncate">Upload PDF resume (optional, max 5 MB)</span>
+        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-stone-700 flex-shrink-0">Choose PDF</span>
+        <input type="file" id="res-pdf" accept=".pdf,application/pdf" class="hidden" onchange="handleResumePdfSelect(event)" />
+      </label>
+
+      <textarea id="res-text" rows="5" placeholder="Or paste your resume Skills & Projects section..." class="w-full bg-[#FAF8F5] border border-stone-200 focus:border-stone-500 rounded-xl p-3.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none"></textarea>
 
       <button onclick="runResumeCheck()" class="btn-press w-full py-2.5 rounded-xl bg-stone-900 hover:bg-[#D96B27] text-white font-medium text-sm">
         See Callback Odds &amp; Skill Gaps
@@ -617,14 +623,28 @@ PROJECTS:
 - Static HTML/CSS portfolio website.`
     };
 
+    let selectedResumePdf = null;
+
+    function handleResumePdfSelect(e) {
+      const file = e.target.files?.[0] || null;
+      selectedResumePdf = file;
+      const lbl = document.getElementById('res-pdf-label');
+      if (lbl) lbl.textContent = file ? `Selected: ${file.name}` : 'Upload PDF resume (optional, max 5 MB)';
+    }
+
     function fillResumeSample(key) {
+      selectedResumePdf = null;
+      const pdfInput = document.getElementById('res-pdf');
+      if (pdfInput) pdfInput.value = '';
+      const lbl = document.getElementById('res-pdf-label');
+      if (lbl) lbl.textContent = 'Upload PDF resume (optional, max 5 MB)';
       document.getElementById('res-text').value = RESUME_SAMPLES[key] || '';
       runResumeCheck();
     }
 
     async function runResumeCheck() {
       const resume = document.getElementById('res-text').value.trim();
-      if (!resume) return;
+      if (!resume && !selectedResumePdf) return;
 
       const gradYear = parseInt(document.getElementById('res-grad-year').value);
       const city = document.getElementById('res-city').value.trim();
@@ -632,28 +652,41 @@ PROJECTS:
       out.innerHTML = `<p class="text-sm text-stone-500 py-2">Analyzing project evidence...</p>`;
 
       try {
-        let jobId = selectedJobId;
-        if (!jobId) {
-          const sResp = await fetch('/api/v1/search', {
+        let resp;
+        if (selectedResumePdf) {
+          const fd = new FormData();
+          fd.append('file', selectedResumePdf);
+          if (selectedJobId) fd.append('job_id', selectedJobId);
+          if (!Number.isNaN(gradYear)) fd.append('candidate_grad_year', String(gradYear));
+          if (city) fd.append('candidate_location', city);
+          resp = await fetch('/api/v1/applicant/predict-callback-pdf', { method: 'POST', body: fd });
+        } else {
+          let jobId = selectedJobId;
+          if (!jobId) {
+            const sResp = await fetch('/api/v1/search', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ query: 'Backend FastAPI Python', limit: 1 })
+            });
+            const sData = await sResp.json();
+            jobId = sData.results[0]?.id;
+          }
+
+          resp = await fetch('/api/v1/applicant/predict-callback', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query: 'Backend FastAPI Python', limit: 1 })
+            body: JSON.stringify({
+              job_id: jobId,
+              resume_text: resume,
+              candidate_grad_year: gradYear,
+              candidate_location: city
+            })
           });
-          const sData = await sResp.json();
-          jobId = sData.results[0]?.id;
         }
-
-        const resp = await fetch('/api/v1/applicant/predict-callback', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            job_id: jobId,
-            resume_text: resume,
-            candidate_grad_year: gradYear,
-            candidate_location: city
-          })
-        });
         const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.detail || 'Resume check failed');
+        }
 
         const pct = Math.round(data.callback_probability * 100);
         const pctColor = pct >= 70 ? 'text-emerald-700' : (pct >= 40 ? 'text-amber-700' : 'text-red-700');

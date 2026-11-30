@@ -3,6 +3,7 @@ import logging
 import math
 import os
 import re
+import time
 from collections import Counter
 from typing import List, Dict, Any, Optional
 import numpy as np
@@ -10,7 +11,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.decomposition import TruncatedSVD
 from sklearn.preprocessing import normalize
 
-from src.db.connection import check_db_health
+from src.db.connection import check_db_health, get_db_connection
+from src.search.embeddings import get_embedding
 
 logger = logging.getLogger(__name__)
 
@@ -204,6 +206,181 @@ class HybridSearchEngine:
             for idx in top_indices
         ]
 
+    def _passes_filters(
+        self,
+        job: Dict[str, Any],
+        min_stipend: int = 0,
+        location: Optional[str] = None,
+        work_mode: Optional[str] = None,
+        exclude_unpaid: bool = False,
+        intern_only: bool = False,
+    ) -> bool:
+        if intern_only:
+            title_l = job.get("title", "").lower()
+            if not re.search(r"\b(?:intern|internship|internships|apprentice|trainee)\b", title_l):
+                return False
+        if exclude_unpaid and job.get("stipend_type") == "unpaid":
+            return False
+        if min_stipend > 0 and job.get("max_stipend", 0) < min_stipend:
+            return False
+        if work_mode and job.get("work_mode") != work_mode.lower():
+            return False
+        if location and location.lower() != "all":
+            loc_clean = location.lower()
+            job_loc = job.get("location", "").lower()
+
+            if loc_clean in {"india", "india_remote", "india & remote"}:
+                india_terms = (
+                    "india", "bengaluru", "bangalore", "gurugram", "gurgaon",
+                    "hyderabad", "pune", "mumbai", "noida", "delhi", "chennai",
+                    "kolkata", "ahmedabad", "kochi"
+                )
+                is_india = any(t in job_loc for t in india_terms)
+                is_global_remote = (
+                    job.get("work_mode") == "remote"
+                    and job_loc in {"remote", "anywhere", "worldwide", "global"}
+                )
+                if not (is_india or is_global_remote):
+                    return False
+            else:
+                loc_aliases = {loc_clean} | set(TECH_SYNONYMS.get(loc_clean, []))
+                if not any(alias in job_loc for alias in loc_aliases) and job_loc != "remote":
+                    return False
+        return True
+
+    def search_hybrid_postgres(
+        self,
+        query: str,
+        min_stipend: int = 0,
+        location: Optional[str] = None,
+        work_mode: Optional[str] = None,
+        exclude_unpaid: bool = False,
+        intern_only: bool = False,
+        k: int = 60,
+        limit: int = 10,
+    ) -> Optional[List[Dict[str, Any]]]:
+        """
+        Executes native PostgreSQL 16 Hybrid Search combining:
+          1. GIN tsvector full-text search (ts_rank_cd)
+          2. HNSW pgvector dense cosine distance (<=>)
+          3. SQL Reciprocal Rank Fusion (RRF)
+        Returns None if Postgres is unavailable or has no embedded rows.
+        """
+        now = time.monotonic()
+        cached_ok = getattr(self, "_pg_health_ok", None)
+        cached_at = getattr(self, "_pg_health_checked_at", 0.0)
+        if cached_ok is None or (now - cached_at) > 30.0:
+            cached_ok = check_db_health()
+            self._pg_health_ok = cached_ok
+            self._pg_health_checked_at = now
+        if not cached_ok:
+            return None
+
+        conn = None
+        try:
+            conn = get_db_connection()
+            with conn.cursor() as cur:
+                cur.execute("SELECT COUNT(*) FROM jobs WHERE embedding IS NOT NULL;")
+                embedded_count = cur.fetchone()[0]
+                if embedded_count == 0:
+                    return None
+
+                qvec = np.array(get_embedding(query), dtype=np.float32)
+                expanded_q = " ".join(expand_query_terms(query)) or query
+
+                cur.execute(
+                    """
+                    WITH bm25 AS (
+                        SELECT j.id,
+                               ROW_NUMBER() OVER (
+                                   ORDER BY ts_rank_cd(j.search_vector, websearch_to_tsquery('english', %(query)s)) DESC
+                               ) AS rank
+                        FROM jobs j
+                        WHERE j.search_vector @@ websearch_to_tsquery('english', %(query)s)
+                        LIMIT 200
+                    ),
+                    vec AS (
+                        SELECT j.id,
+                               ROW_NUMBER() OVER (ORDER BY j.embedding <=> %(qvec)s ASC) AS rank
+                        FROM jobs j
+                        WHERE j.embedding IS NOT NULL
+                        LIMIT 200
+                    ),
+                    fused AS (
+                        SELECT COALESCE(b.id, v.id) AS id,
+                               b.rank AS bm25_rank,
+                               v.rank AS vector_rank,
+                               (COALESCE(1.0 / (%(k)s + b.rank), 0.0) + COALESCE(1.0 / (%(k)s + v.rank), 0.0)) AS rrf_score
+                        FROM bm25 b
+                        FULL OUTER JOIN vec v ON b.id = v.id
+                    )
+                    SELECT j.id::text, c.name, j.title, j.description, j.location, j.work_mode,
+                           j.raw_stipend_text, j.min_stipend, j.max_stipend, j.stipend_type,
+                           j.skills, j.batch_eligible, j.repost_count, j.posted_at::text,
+                           j.application_url, j.source,
+                           f.bm25_rank, f.vector_rank, f.rrf_score
+                    FROM fused f
+                    JOIN jobs j ON j.id = f.id
+                    JOIN companies c ON c.id = j.company_id
+                    ORDER BY f.rrf_score DESC
+                    LIMIT 250;
+                    """,
+                    {"query": expanded_q, "qvec": qvec, "k": k},
+                )
+                rows = cur.fetchall()
+
+            fused_results: List[Dict[str, Any]] = []
+            for row in rows:
+                job = {
+                    "id": row[0],
+                    "company_name": row[1],
+                    "title": row[2],
+                    "description": row[3],
+                    "location": row[4],
+                    "work_mode": row[5],
+                    "raw_stipend_text": row[6],
+                    "min_stipend": row[7],
+                    "max_stipend": row[8],
+                    "stipend_type": row[9],
+                    "skills": list(row[10] or []),
+                    "batch_eligible": list(row[11] or []),
+                    "repost_count": row[12],
+                    "posted_at": row[13] or "",
+                    "application_url": row[14],
+                    "source": row[15],
+                }
+                if not self._passes_filters(
+                    job,
+                    min_stipend=min_stipend,
+                    location=location,
+                    work_mode=work_mode,
+                    exclude_unpaid=exclude_unpaid,
+                    intern_only=intern_only,
+                ):
+                    continue
+
+                fused_results.append({
+                    "job": job,
+                    "rrf_score": round(float(row[18]), 6),
+                    "bm25_rank": int(row[16]) if row[16] is not None else None,
+                    "vector_rank": int(row[17]) if row[17] is not None else None,
+                    "has_red_flags": (
+                        job.get("stipend_type") in ["unpaid", "performance_based"]
+                        or job.get("repost_count", 0) > 10
+                    ),
+                })
+                if len(fused_results) >= limit:
+                    break
+
+            self.last_backend = "postgres_pgvector"
+            return fused_results
+        except Exception as e:
+            logger.warning(f"PostgreSQL pgvector hybrid search failed ({e}); falling back to local index.")
+            return None
+        finally:
+            if conn:
+                conn.close()
+
     def search_hybrid(
         self,
         query: str,
@@ -217,8 +394,23 @@ class HybridSearchEngine:
     ) -> List[Dict[str, Any]]:
         """
         Executes hybrid search using Reciprocal Rank Fusion (RRF).
-        RRF Score(d) = 1 / (k + rank_bm25(d)) + 1 / (k + rank_vector(d))
+        Uses native PostgreSQL 16 (tsvector + pgvector HNSW) when available,
+        falling back gracefully to in-memory BM25 + TF-IDF LSA.
         """
+        pg_results = self.search_hybrid_postgres(
+            query=query,
+            min_stipend=min_stipend,
+            location=location,
+            work_mode=work_mode,
+            exclude_unpaid=exclude_unpaid,
+            intern_only=intern_only,
+            k=k,
+            limit=limit,
+        )
+        if pg_results is not None:
+            return pg_results
+
+        self.last_backend = "local_memory"
         bm25_results = self.search_keyword_local(query, limit=150)
         vector_results = self.search_vector_local(query, limit=150)
 
@@ -244,39 +436,15 @@ class HybridSearchEngine:
             if not job:
                 continue
 
-            # Hard Constraint Filters
-            if intern_only:
-                title_l = job.get("title", "").lower()
-                if not re.search(r"\b(?:intern|internship|internships|apprentice|trainee)\b", title_l):
-                    continue
-            if exclude_unpaid and job.get("stipend_type") == "unpaid":
+            if not self._passes_filters(
+                job,
+                min_stipend=min_stipend,
+                location=location,
+                work_mode=work_mode,
+                exclude_unpaid=exclude_unpaid,
+                intern_only=intern_only,
+            ):
                 continue
-            if min_stipend > 0 and job.get("max_stipend", 0) < min_stipend:
-                continue
-            if work_mode and job.get("work_mode") != work_mode.lower():
-                continue
-            if location and location.lower() != "all":
-                loc_clean = location.lower()
-                job_loc = job.get("location", "").lower()
-
-                if loc_clean in {"india", "india_remote", "india & remote"}:
-                    india_terms = (
-                        "india", "bengaluru", "bangalore", "gurugram", "gurgaon",
-                        "hyderabad", "pune", "mumbai", "noida", "delhi", "chennai",
-                        "kolkata", "ahmedabad", "kochi"
-                    )
-                    is_india = any(t in job_loc for t in india_terms)
-                    is_global_remote = (
-                        job.get("work_mode") == "remote"
-                        and job_loc in {"remote", "anywhere", "worldwide", "global"}
-                    )
-                    if not (is_india or is_global_remote):
-                        continue
-                else:
-                    # Normalize bangalore <-> bengaluru, gurgaon <-> gurugram
-                    loc_aliases = {loc_clean} | set(TECH_SYNONYMS.get(loc_clean, []))
-                    if not any(alias in job_loc for alias in loc_aliases) and job_loc != "remote":
-                        continue
 
             rank_b = bm25_ranks.get(jid, 1000)
             rank_v = vector_ranks.get(jid, 1000)

@@ -19,12 +19,21 @@ GREENHOUSE_BOARDS = [
     "anthropic",
     "razorpay",
     "groww",
+    "stripe",
+    "duolingo",
+    "airbnb",
+    "phonepe",
+    "chargebee",
+    "freshworks",
+    "meesho",
 ]
 
 LEVER_BOARDS = [
     "spotify",
     "palantir",
     "zoox",
+    "cred",
+    "atlassian",
 ]
 
 ASHBY_BOARDS = [
@@ -33,12 +42,15 @@ ASHBY_BOARDS = [
     "ramp",
     "replit",
     "perplexity",
+    "vercel",
+    "openai",
 ]
 
 TECH_ROLE_KEYWORDS = (
-    "engineer", "developer", "intern", "software", "backend", "frontend",
+    "engineer", "developer", "intern", "trainee", "apprentice", "software", "backend", "frontend",
     "full stack", "fullstack", "machine learning", "ai", "data", "devops",
-    "sre", "cloud", "mobile", "platform", "ml", "python", "react", "golang"
+    "sre", "cloud", "mobile", "platform", "ml", "python", "react", "golang",
+    "product", "business", "strategy", "operations", "analyst", "management", "finance", "design"
 )
 
 

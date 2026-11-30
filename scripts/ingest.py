@@ -4,8 +4,10 @@ import sys
 import uuid
 from datetime import datetime, timezone
 from typing import Dict, Any, List
+import numpy as np
 from src.config import settings
 from src.db.connection import get_db_connection, check_db_health, run_migration_script
+from src.search.embeddings import get_embeddings_batch
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -77,8 +79,19 @@ def ingest_real_jobs(data_file: str = "scripts/data/real_jobs.json") -> bool:
             "skills": j.get("skills") or [],
             "batch_eligible": j.get("batch_eligible") or [2024, 2025, 2026],
             "repost_count": int(j.get("repost_count") or 0),
+            "application_url": j.get("application_url"),
+            "source": (j.get("source") or "")[:50],
             "posted_at": _parse_timestamp(j.get("posted_at")),
         })
+
+    logger.info(f"Generating 1536-dim dense embeddings for {len(prepared_jobs)} jobs...")
+    embed_texts = [
+        f"{j['title']} | {j['location']} ({j['work_mode']}) | {', '.join(j['skills'])} | {j['description'][:600]}"
+        for j in prepared_jobs
+    ]
+    embeddings = get_embeddings_batch(embed_texts, batch_size=80)
+    for j, vec in zip(prepared_jobs, embeddings):
+        j["embedding"] = np.array(vec, dtype=np.float32)
 
     conn = get_db_connection()
     try:
@@ -93,8 +106,8 @@ def ingest_real_jobs(data_file: str = "scripts/data/real_jobs.json") -> bool:
                 companies,
             )
 
-            logger.info(f"Ingesting {len(prepared_jobs)} real jobs in batches...")
-            batch_size = 500
+            logger.info(f"Ingesting {len(prepared_jobs)} real jobs with pgvector embeddings in batches...")
+            batch_size = 250
             for i in range(0, len(prepared_jobs), batch_size):
                 batch = prepared_jobs[i:i + batch_size]
                 cur.executemany(
@@ -102,11 +115,13 @@ def ingest_real_jobs(data_file: str = "scripts/data/real_jobs.json") -> bool:
                     INSERT INTO jobs (
                         id, company_id, title, description, location, work_mode,
                         raw_stipend_text, min_stipend, max_stipend, stipend_type,
-                        skills, batch_eligible, repost_count, posted_at
+                        skills, batch_eligible, repost_count, application_url, source,
+                        posted_at, embedding
                     ) VALUES (
                         %(id)s, %(company_id)s, %(title)s, %(description)s, %(location)s, %(work_mode)s,
                         %(raw_stipend_text)s, %(min_stipend)s, %(max_stipend)s, %(stipend_type)s,
-                        %(skills)s, %(batch_eligible)s, %(repost_count)s, %(posted_at)s
+                        %(skills)s, %(batch_eligible)s, %(repost_count)s, %(application_url)s, %(source)s,
+                        %(posted_at)s, %(embedding)s
                     )
                     ON CONFLICT (id) DO NOTHING;
                     """,

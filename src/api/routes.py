@@ -1,6 +1,8 @@
+import io
 import time
-from typing import List, Dict, Any
-from fastapi import APIRouter, HTTPException, Depends
+from typing import List, Dict, Any, Optional
+from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Form
+from pypdf import PdfReader
 from src.api.schemas import (
     SearchRequest,
     SearchResponse,
@@ -64,6 +66,55 @@ def predict_callback_endpoint(req: PredictCallbackRequest):
                 candidate_location=req.candidate_location
             )
     raise HTTPException(status_code=404, detail="Job listing not found")
+
+
+@router.post("/applicant/predict-callback-pdf", response_model=CallbackPredictionReport)
+async def predict_callback_pdf_endpoint(
+    file: UploadFile = File(...),
+    job_id: Optional[str] = Form(default=None),
+    candidate_grad_year: Optional[int] = Form(default=None),
+    candidate_location: Optional[str] = Form(default=None),
+):
+    """
+    Accepts an uploaded PDF resume, extracts text with pypdf, and evaluates
+    callback odds, hard blockers, and project-backed skill evidence.
+    """
+    if not file.filename or not file.filename.lower().endswith(".pdf"):
+        raise HTTPException(status_code=400, detail="Please upload a .pdf resume file.")
+
+    raw_bytes = await file.read()
+    if len(raw_bytes) > 5 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="PDF file must be under 5 MB.")
+
+    try:
+        reader = PdfReader(io.BytesIO(raw_bytes))
+        extracted_pages = [page.extract_text() or "" for page in reader.pages[:6]]
+        resume_text = "\n".join(extracted_pages).strip()
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Could not read PDF text: {e}")
+
+    if len(resume_text) < 20:
+        raise HTTPException(status_code=400, detail="Could not extract readable text from this PDF (is it a scanned image?).")
+
+    target_job = None
+    if job_id:
+        for j in hybrid_engine.jobs:
+            if j["id"] == job_id:
+                target_job = j
+                break
+    if target_job is None and hybrid_engine.jobs:
+        res = hybrid_engine.search_hybrid(query="Backend Python FastAPI", limit=1)
+        target_job = res[0]["job"] if res else hybrid_engine.jobs[0]
+
+    if target_job is None:
+        raise HTTPException(status_code=404, detail="No job listing available for comparison.")
+
+    return predict_callback_and_skill_gaps(
+        job=target_job,
+        candidate_resume=resume_text,
+        candidate_grad_year=candidate_grad_year,
+        candidate_location=candidate_location,
+    )
 
 
 @router.post("/ingest/ats")

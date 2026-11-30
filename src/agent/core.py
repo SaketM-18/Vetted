@@ -203,8 +203,17 @@ class ConversationalAgent:
         trust_alert = None
         suggested_actions = []
 
+        # LLM Intent & Constraint Router (falls back gracefully to deterministic rules when offline)
+        from src.agent.query_parser import parse_intent_with_llm
+        llm_intent = parse_intent_with_llm(message)
+
         # Intent 0: WhatsApp / Telegram Forward or Company Verification (Live RAG Pipeline)
-        if any(w in text_lower for w in ["whatsapp", "forward", "audit this", "verify", "is this real", "is this forward legit"]) or ("hiring" in text_lower and ("deposit" in text_lower or "@" in text_lower or "stipend" in text_lower)):
+        is_verify_intent = (
+            (llm_intent is not None and llm_intent.intent == "verify")
+            or any(w in text_lower for w in ["whatsapp", "forward", "audit this", "verify", "is this real", "is this forward legit"])
+            or ("hiring" in text_lower and ("deposit" in text_lower or "@" in text_lower or "stipend" in text_lower))
+        )
+        if is_verify_intent:
             v_data = self._execute_tool("verify_company_and_listing", {"raw_input": message, "session_id": session_id})
             verdict_label = v_data["verdict"].replace("_", " ").upper()
             lines = [
@@ -294,8 +303,21 @@ class ConversationalAgent:
                     suggested_actions = ["Search for better matching roles", "Check employer red flags"]
                     return ChatResponse(session_id=session_id, reply=reply, suggested_actions=suggested_actions)
 
-        # Intent 3: General Job Search (with structured constraint parsing + multi-turn memory)
+        # Intent 3: General Job Search (LLM intent parser + deterministic fallback + multi-turn memory)
         parsed = parse_search_intent(message, session_id)
+        if llm_intent is not None and llm_intent.intent == "search":
+            if llm_intent.clean_query:
+                parsed["query"] = llm_intent.clean_query
+            if llm_intent.location:
+                parsed["location"] = llm_intent.location
+            if llm_intent.work_mode:
+                parsed["work_mode"] = llm_intent.work_mode
+            if llm_intent.min_stipend > parsed["min_stipend"]:
+                parsed["min_stipend"] = llm_intent.min_stipend
+            if llm_intent.intern_only:
+                parsed["intern_only"] = True
+            if llm_intent.exclude_unpaid:
+                parsed["exclude_unpaid"] = True
         effective_location = parsed["location"] or default_location
 
         search_res = self._execute_tool("search_jobs", {

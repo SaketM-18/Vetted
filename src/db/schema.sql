@@ -43,6 +43,8 @@ CREATE TABLE jobs (
     skills TEXT[] NOT NULL DEFAULT '{}',
     batch_eligible INTEGER[] NOT NULL DEFAULT '{}', -- e.g. {2024, 2025, 2026}
     repost_count INTEGER NOT NULL DEFAULT 0,
+    application_url TEXT,
+    source VARCHAR(50),
     posted_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
