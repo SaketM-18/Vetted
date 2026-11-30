@@ -31,7 +31,7 @@ _CACHED_HEALTH_RESULT = False
 _HEALTH_CACHE_TTL = 30.0  # seconds
 
 
-def check_db_health(timeout_seconds: int = 1) -> bool:
+def check_db_health(timeout_seconds: int = 5) -> bool:
     """Check whether PostgreSQL and the vector extension are reachable and active, with TTL cache."""
     global _LAST_HEALTH_CHECK_TIME, _CACHED_HEALTH_RESULT
     now = time.time()
@@ -40,10 +40,14 @@ def check_db_health(timeout_seconds: int = 1) -> bool:
 
     _LAST_HEALTH_CHECK_TIME = now
     try:
-        conn_str = f"{settings.sync_database_url}?connect_timeout={timeout_seconds}"
-        with psycopg.connect(conn_str) as conn:
+        with psycopg.connect(
+            settings.sync_database_url,
+            connect_timeout=timeout_seconds,
+            autocommit=True,
+        ) as conn:
             with conn.cursor() as cur:
                 cur.execute("SELECT 1;")
+                cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
                 cur.execute("SELECT extname FROM pg_extension WHERE extname = 'vector';")
                 row = cur.fetchone()
                 _CACHED_HEALTH_RESULT = row is not None

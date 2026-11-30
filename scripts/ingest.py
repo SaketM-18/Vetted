@@ -105,9 +105,12 @@ def ingest_real_jobs(data_file: str = "scripts/data/real_jobs.json") -> bool:
                 """,
                 companies,
             )
+            conn.commit()
 
             logger.info(f"Ingesting {len(prepared_jobs)} real jobs with pgvector embeddings in batches...")
-            batch_size = 250
+            cur.execute("DROP INDEX IF EXISTS idx_jobs_embedding_hnsw;")
+            conn.commit()
+            batch_size = 100
             for i in range(0, len(prepared_jobs), batch_size):
                 batch = prepared_jobs[i:i + batch_size]
                 cur.executemany(
@@ -127,7 +130,12 @@ def ingest_real_jobs(data_file: str = "scripts/data/real_jobs.json") -> bool:
                     """,
                     batch,
                 )
+                conn.commit()
                 logger.info(f"Ingested batch {i // batch_size + 1} ({min(i + batch_size, len(prepared_jobs))}/{len(prepared_jobs)})")
+
+            logger.info("Building pgvector HNSW index on jobs.embedding...")
+            cur.execute("CREATE INDEX IF NOT EXISTS idx_jobs_embedding_hnsw ON jobs USING hnsw (embedding vector_cosine_ops);")
+            conn.commit()
 
         conn.commit()
         logger.info(f"Successfully ingested {len(prepared_jobs)} real jobs across {len(companies)} companies.")
