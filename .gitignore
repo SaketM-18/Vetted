@@ -44,5 +44,6 @@ pgdata/
 logs/
 *.log
 
-# Personal planning notes
+# Personal planning notes & private resume
 elip_sprint_plan.md
+resume/
